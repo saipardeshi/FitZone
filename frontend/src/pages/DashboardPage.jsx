@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { ArrowRight, Beef, CircleCheck, Droplet, Dumbbell, Flame, IndianRupee, Plus, TriangleAlert, UserRound, Wallet, Wheat } from 'lucide-react'
+import { ArrowRight, Beef, CircleCheck, Droplet, Dumbbell, Flame, IndianRupee, Plus, TriangleAlert, UserRound, Utensils, Wallet, Wheat } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useState } from 'react'
 import { Link } from 'react-router'
@@ -17,6 +17,7 @@ import { AddMealSheet } from '../features/meals/AddMealSheet'
 import { AddWorkoutSheet } from '../features/workouts/AddWorkoutSheet'
 import { BODY_PARTS, EXPENSE_CATEGORIES, MACROS, MEAL_TYPES, STATUS, byId } from '../lib/constants'
 import { formatDate, greeting, relativeDay, todayISO } from '../lib/dates'
+import { useMediaQuery } from '../lib/hooks'
 import { num, rupees, rupeesExact } from '../lib/format'
 import { useSelectedDate } from '../lib/selected-date'
 import { useSummary } from '../lib/queries'
@@ -42,10 +43,11 @@ export default function DashboardPage() {
       ) : isPending ? (
         <DashboardSkeleton />
       ) : (
-        <div className={clsx('space-y-5 transition-opacity duration-300', isPlaceholderData && 'opacity-60')}>
+        <div className={clsx('flex flex-col gap-5 transition-opacity duration-300', isPlaceholderData && 'opacity-60')}>
           {!summary.profileComplete && <ProfileBanner />}
           <Hero summary={summary} onLogWorkout={() => setSheet('workout')} />
-          <QuickAdd onPick={setSheet} />
+          {/* On phones the quick-add buttons come first, so they're on the first screen */}
+          <QuickAdd onPick={setSheet} className="order-first lg:order-none" />
           <Tiles summary={summary} />
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             <MealsToday summary={summary} />
@@ -66,7 +68,7 @@ export default function DashboardPage() {
 
 function ProfileBanner() {
   return (
-    <motion.div {...stagger(0)}>
+    <motion.div {...stagger(0)} className="order-first lg:order-none">
       <Link
         to="/profile"
         className="flex items-center gap-3 rounded-2xl border border-orange/30 bg-orange/[0.07] px-4 py-3 text-sm backdrop-blur-xl transition-colors hover:bg-orange/[0.11]"
@@ -89,6 +91,8 @@ function Hero({ summary, onLogWorkout }) {
   const overBy = Math.round(totals.calories - targets.calories * 1.1)
   const proteinLeft = Math.max(0, targets.protein - totals.protein)
   const trained = summary.trainedBodyParts ?? []
+  // Phones show both rings side by side at a smaller size
+  const wide = useMediaQuery('(min-width: 640px)')
 
   return (
     <motion.div {...stagger(1)}>
@@ -96,14 +100,20 @@ function Hero({ summary, onLogWorkout }) {
         <div className="pointer-events-none absolute -top-32 -left-24 size-80 rounded-full bg-lime/[0.08] blur-3xl" aria-hidden />
         <div className="pointer-events-none absolute -right-24 -bottom-32 size-80 rounded-full bg-orange/[0.07] blur-3xl" aria-hidden />
 
-        <div className="relative grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto]">
-          <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-end sm:justify-center md:justify-start">
+        <div className="relative grid grid-cols-1 items-center gap-6 sm:gap-8 md:grid-cols-[minmax(0,1fr)_auto]">
+          <div className="flex flex-row items-start justify-center gap-4 sm:items-end sm:gap-6 md:justify-start">
             {/* Calories */}
             <div className="flex flex-col items-center gap-3">
-              <ProgressRing value={totals.calories} max={targets.calories} size={200} stroke={14} label="Calories eaten vs target">
+              <ProgressRing
+                value={totals.calories}
+                max={targets.calories}
+                size={wide ? 200 : 144}
+                stroke={wide ? 14 : 11}
+                label="Calories eaten vs target"
+              >
                 <div>
-                  <Flame className="mx-auto mb-1 size-5 text-lime" aria-hidden />
-                  <AnimatedNumber value={totals.calories} className="block text-4xl font-semibold tracking-tight" />
+                  <Flame className="mx-auto mb-1 size-4 text-lime sm:size-5" aria-hidden />
+                  <AnimatedNumber value={totals.calories} className="block text-3xl font-semibold tracking-tight sm:text-4xl" />
                   <p className="text-xs text-ink-2">of {num(targets.calories)} kcal</p>
                 </div>
               </ProgressRing>
@@ -124,11 +134,20 @@ function Hero({ summary, onLogWorkout }) {
 
             {/* Protein */}
             <div className="flex flex-col items-center gap-3">
-              <ProgressRing value={totals.protein} max={targets.protein} size={150} stroke={11} color={MACROS.protein.color} label="Protein eaten vs target">
+              <ProgressRing
+                value={totals.protein}
+                max={targets.protein}
+                size={wide ? 150 : 120}
+                stroke={wide ? 11 : 10}
+                color={MACROS.protein.color}
+                label="Protein eaten vs target"
+              >
                 <div>
                   <Beef className="mx-auto mb-1 size-4 text-protein" aria-hidden />
-                  <AnimatedNumber value={totals.protein} className="block text-3xl font-semibold tracking-tight" />
-                  <p className="text-xs text-ink-2">of {num(targets.protein)} g protein</p>
+                  <AnimatedNumber value={totals.protein} className="block text-2xl font-semibold tracking-tight sm:text-3xl" />
+                  <p className="text-xs text-ink-2">
+                    of {num(targets.protein)} g<span className="hidden sm:inline"> protein</span>
+                  </p>
                 </div>
               </ProgressRing>
               {goalsHit.protein ? (
@@ -137,14 +156,14 @@ function Hero({ summary, onLogWorkout }) {
                 </StatusBadge>
               ) : (
                 <p className="text-sm text-ink-2">
-                  <span className="font-semibold text-ink-1">{num(proteinLeft)} g</span> to go
+                  <span className="font-semibold text-ink-1">{num(proteinLeft)} g</span> protein to go
                 </p>
               )}
             </div>
           </div>
 
           {/* Body map */}
-          <div className="mx-auto flex w-full max-w-[17rem] flex-col items-center">
+          <div className="mx-auto flex w-full max-w-[13rem] flex-col items-center sm:max-w-[17rem]">
             <BodyMap trained={trained} className="w-full" />
             {trained.length ? (
               <p className="mt-2 text-center text-sm text-ink-2">
@@ -162,18 +181,36 @@ function Hero({ summary, onLogWorkout }) {
   )
 }
 
-function QuickAdd({ onPick }) {
+const QUICK_ADD = [
+  { id: 'meal', label: 'Meal', icon: Utensils, tone: 'bg-lime text-bg shadow-[0_10px_28px_-10px_rgb(198_255_61/0.6)] active:bg-lime-deep' },
+  { id: 'workout', label: 'Workout', icon: Dumbbell, tone: 'bg-orange text-bg shadow-[0_10px_28px_-10px_rgb(255_122_26/0.6)]' },
+  { id: 'expense', label: 'Expense', icon: Wallet, tone: 'glass text-ink-1' },
+]
+
+/** Three big add buttons: icon over label on phones (easy to hit), a single row on wider screens. */
+function QuickAdd({ onPick, className }) {
   return (
-    <motion.div {...stagger(2)} className="grid grid-cols-3 gap-2 sm:gap-3">
-      <Button size="lg" icon={Plus} onClick={() => onPick('meal')} className="px-2 sm:px-5">
-        Meal
-      </Button>
-      <Button size="lg" variant="orange" icon={Plus} onClick={() => onPick('workout')} className="px-2 sm:px-5">
-        Workout
-      </Button>
-      <Button size="lg" variant="secondary" icon={Plus} onClick={() => onPick('expense')} className="px-2 sm:px-5">
-        Expense
-      </Button>
+    <motion.div {...stagger(2)} className={clsx('grid grid-cols-3 gap-2 sm:gap-3', className)}>
+      {QUICK_ADD.map(({ id, label, icon: Icon, tone }) => (
+        <motion.button
+          key={id}
+          type="button"
+          whileTap={{ scale: 0.95 }}
+          onClick={() => onPick(id)}
+          aria-label={`Add ${label.toLowerCase()}`}
+          className={clsx(
+            'flex min-h-16 flex-col items-center justify-center gap-1 rounded-2xl text-sm font-semibold select-none',
+            'sm:min-h-12 sm:flex-row sm:gap-2 sm:text-base',
+            tone,
+          )}
+        >
+          <span className="relative">
+            <Icon className="size-5" aria-hidden />
+            <Plus className="absolute -top-1.5 -right-2 size-3 stroke-[3]" aria-hidden />
+          </span>
+          {label}
+        </motion.button>
+      ))}
     </motion.div>
   )
 }

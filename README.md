@@ -97,7 +97,7 @@ Open http://localhost:5173. There is no login: the app opens straight on the das
 
 > **No login, so keep it private.** The backend only accepts connections from this computer (`server.address=127.0.0.1`). Your phone reaches it through the frontend dev server (3.2), so only use `--host` on a Wi-Fi network you trust: anyone on it could open the app and use your Claude credits.
 
-The dev server forwards every `/api/...` request to `http://localhost:8080`, so the browser only ever talks to one address and no CORS setup is needed. If the backend is not running you'll see "Can't reach the FitZone server".
+The dev server forwards every `/api/...` request to the backend on `127.0.0.1:8080`, so the browser only ever talks to one address. If the backend is not running you'll see "Can't reach the FitZone server".
 
 ### 3.2 Open it on your phone (same Wi-Fi)
 
@@ -146,15 +146,20 @@ All settings are in `backend/src/main/resources/application.properties`. Secrets
 | `FITZONE_AI_MODEL` | `claude-opus-5-5` | Claude model |
 | `FITZONE_AI_EFFORT` | `medium` | `low` is faster/cheaper, `high` more thorough |
 | `FITZONE_ZONE` | `Asia/Kolkata` | Time zone that defines "today" |
-| `FITZONE_CORS_ORIGINS` | `http://localhost:5173,...` | Frontend URLs allowed to call the API |
 | `PORT` | `8080` | HTTP port |
 | `FITZONE_BIND_ADDRESS` | `127.0.0.1` | Who can reach the API. Keep the default: there is no login |
+| `FITZONE_ALLOWED_HOSTS` | `localhost,127.0.0.1,::1` | Host names the API answers to (blocks DNS-rebinding attacks) |
 
 ---
 
 ## 5. API
 
-There is no login; the API is meant for your own computer only.
+There is no login; the API is meant for your own computer only. Every call except `GET /api/health` must send the header `X-FitZone: 1` (the web app does this). Other websites can't add that header, so they can't use the API through your browser. With curl:
+
+```powershell
+curl.exe -H "X-FitZone: 1" "http://localhost:8080/api/summary"
+```
+
 Dates are `YYYY-MM-DD`. Errors are JSON: `{ "status": 400, "detail": "...", "fieldErrors": { ... } }`.
 
 | Area | Endpoints |

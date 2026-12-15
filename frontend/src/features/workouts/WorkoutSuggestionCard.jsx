@@ -9,7 +9,7 @@ import { api } from '../../lib/api'
 import { BODY_PARTS, byId } from '../../lib/constants'
 import { addDays, formatTime, todayISO } from '../../lib/dates'
 import { humanize } from '../../lib/format'
-import { useAiStatus } from '../../lib/queries'
+import { useAiStatus, useWorkouts } from '../../lib/queries'
 
 /** AI plan -> workout form template (sets prefilled; "8-10" reps -> 8, "Try 62.5 kg" -> 62.5). */
 function toTemplate(plan) {
@@ -28,13 +28,26 @@ function toTemplate(plan) {
   }
 }
 
-/** Tomorrow's split from the AI coach, based on recent logs and recovery. Generated on request. */
+/**
+ * The AI coach's next session, based on recent logs and recovery. Generated on request.
+ * Plans today until a workout is logged today, then tomorrow. Only today's plan can be logged
+ * ("Use as workout"), and it is always saved on today, whatever day the page's date picker shows.
+ *
+ * @param onUse (template, date) => void
+ */
 export function WorkoutSuggestionCard({ onUse }) {
-  const day = addDays(todayISO(), 1)
+  const today = todayISO()
+  const { data: todaysWorkouts } = useWorkouts(today)
+  const forToday = !todaysWorkouts?.length
+  const day = forToday ? today : addDays(today, 1)
+  const label = forToday ? 'today' : 'tomorrow'
   const queryKey = ['workoutSuggestion', day]
   const queryClient = useQueryClient()
   const { data: status } = useAiStatus()
-  const [requested, setRequested] = useState(() => queryClient.getQueryData(queryKey) !== undefined)
+  // Days the user asked a plan for. Kept per day, so logging today's workout doesn't start an AI call
+  // for tomorrow by itself.
+  const [requestedDays, setRequestedDays] = useState([])
+  const requested = requestedDays.includes(day) || queryClient.getQueryData(queryKey) !== undefined
 
   const suggestion = useQuery({
     queryKey,
@@ -57,7 +70,7 @@ export function WorkoutSuggestionCard({ onUse }) {
     <Card className="overflow-hidden">
       <div className="pointer-events-none absolute -top-20 -right-20 size-56 rounded-full bg-lime/10 blur-3xl" aria-hidden />
       <CardHeader
-        title="Tomorrow's plan"
+        title={forToday ? "Today's plan" : "Tomorrow's plan"}
         subtitle="AI split from your recent training and recovery"
         icon={Sparkles}
         action={
@@ -67,8 +80,12 @@ export function WorkoutSuggestionCard({ onUse }) {
 
       {!requested && (
         <div className="flex flex-col items-start gap-3">
-          <p className="text-sm text-ink-2">Get a session for tomorrow that balances what you trained this week.</p>
-          <Button icon={Sparkles} disabled={aiOff} onClick={() => setRequested(true)}>
+          <p className="text-sm text-ink-2">Get a session for {label} that balances what you trained this week.</p>
+          <Button
+            icon={Sparkles}
+            disabled={aiOff || todaysWorkouts === undefined}
+            onClick={() => setRequestedDays((days) => [...days, day])}
+          >
             Suggest my workout
           </Button>
           {aiOff && <p className="text-xs text-ink-2">AI is turned off on the server (ANTHROPIC_API_KEY not set).</p>}
@@ -150,10 +167,13 @@ export function WorkoutSuggestionCard({ onUse }) {
               Made {formatTime(suggestion.data.generatedAt)}
               {suggestion.data.cached ? ' · saved plan' : ''}
             </p>
-            {plan.exercises.length > 0 && (
-              <Button variant="secondary" size="sm" icon={ClipboardList} onClick={() => onUse(toTemplate(plan))}>
+            {plan.exercises.length > 0 && forToday && (
+              <Button variant="secondary" size="sm" icon={ClipboardList} onClick={() => onUse(toTemplate(plan), day)}>
                 Use as workout
               </Button>
+            )}
+            {plan.exercises.length > 0 && !forToday && (
+              <p className="text-xs text-ink-2">You can log this plan from here tomorrow.</p>
             )}
           </div>
         </motion.div>

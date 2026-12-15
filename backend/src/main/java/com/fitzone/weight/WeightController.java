@@ -34,7 +34,8 @@ import jakarta.validation.constraints.NotNull;
 @RequestMapping("/api/weights")
 public class WeightController {
 
-    public record WeightRequest(@NotNull @DecimalMin("20") @DecimalMax("300") Double weightKg) {}
+    /** Same range as the profile's weight, because the newest weigh-in is copied into the profile. */
+    public record WeightRequest(@NotNull @DecimalMin("30") @DecimalMax("250") Double weightKg) {}
 
     private final WeightLogRepository repo;
     private final ProfileService profiles;
@@ -74,5 +75,7 @@ public class WeightController {
             throw ApiException.notFound("Weigh-in");
         }
         repo.deleteByDate(date);
+        // If that was the newest weigh-in, the profile goes back to the latest one that is left.
+        repo.findFirstByOrderByDateDesc().ifPresent(latest -> profiles.updateWeight(latest.weightKg()));
     }
 }

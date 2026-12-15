@@ -6,6 +6,7 @@ import { Button } from '../components/ui/Button'
 import { Card, CardHeader } from '../components/ui/Card'
 import { ConfirmButton } from '../components/ui/ConfirmButton'
 import { DatePicker } from '../components/ui/DatePicker'
+import { Fab } from '../components/ui/Fab'
 import { PageHeader } from '../components/ui/PageHeader'
 import { ProgressBar, ProgressRing } from '../components/ui/Progress'
 import { Sheet } from '../components/ui/Sheet'
@@ -42,12 +43,16 @@ export default function FoodPage() {
         actions={
           <>
             <DatePicker value={date} onChange={setDate} />
-            <Button icon={Plus} onClick={() => openMeal({})}>
-              Log meal
-            </Button>
+            {/* On phones this action is the floating button instead */}
+            <span className="hidden lg:contents">
+              <Button icon={Plus} onClick={() => openMeal({})}>
+                Log meal
+              </Button>
+            </span>
           </>
         }
       />
+      <Fab icon={Plus} label="Log meal" onClick={() => openMeal({})} />
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <Card>
