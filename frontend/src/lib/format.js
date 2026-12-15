@@ -11,8 +11,11 @@ export const toNumber = (v) => {
 /** ₹1,250 (whole rupees) */
 export const rupees = (v) => rupeeFormat.format(toNumber(v))
 
-/** ₹1,250.50 (keeps paise when present) */
-export const rupeesExact = (v) => rupeeExactFormat.format(toNumber(v))
+/** ₹1,250.50 when there are paise, ₹1,250 when the amount is whole (saves space on phones) */
+export const rupeesExact = (v) => {
+  const n = toNumber(v)
+  return Number.isInteger(n) ? rupeeFormat.format(n) : rupeeExactFormat.format(n)
+}
 
 /** 1,950 or 12.5 */
 export const num = (v, digits = 0) => toNumber(v).toLocaleString('en-IN', { maximumFractionDigits: digits })

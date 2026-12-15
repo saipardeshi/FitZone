@@ -209,12 +209,18 @@
     border: 1px solid var(--color-line);
     background: rgb(255 255 255 / 0.04);
     padding: 0.625rem 0.875rem;
-    font-size: 0.9375rem;
+    /* 16px on phones: iOS Safari zooms the page when you tap a field with smaller text */
+    font-size: 1rem;
     color: var(--color-ink-1);
     transition:
       border-color 0.15s,
       background-color 0.15s,
       box-shadow 0.15s;
+  }
+  @media (min-width: 640px) {
+    .field {
+      font-size: 0.9375rem;
+    }
   }
   .field::placeholder {
     color: var(--color-ink-3);

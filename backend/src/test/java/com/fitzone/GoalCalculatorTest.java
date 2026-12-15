@@ -43,12 +43,22 @@ class GoalCalculatorTest {
     }
 
     @Test
-    void manualOverrideReplacesOnlyGivenFields() {
+    void manualOverrideKeepsGivenFieldsAndRebalancesTheRest() {
         GoalCalculator.Plan plan = GoalCalculator.plan(
             profile(FitnessGoal.MAINTAIN, new Profile.TargetOverride(2400, 160, null, null)));
         assertThat(plan.targets().calories()).isEqualTo(2400);
         assertThat(plan.targets().protein()).isEqualTo(160);
-        assertThat(plan.targets().carbs()).isEqualTo(plan.suggested().carbs());
-        assertThat(plan.targets().fats()).isEqualTo(plan.suggested().fats());
+        assertThat(plan.targets().fats()).isEqualTo(67);   // 25% of 2400 kcal / 9
+        assertThat(plan.targets().carbs()).isEqualTo(289); // (2400 - 160*4 - 67*9) / 4
+        assertThat(plan.targets().caloriesFromMacros())
+            .isCloseTo(2400, org.assertj.core.data.Offset.offset(15.0));
+    }
+
+    @Test
+    void fullyManualTargetsAreKeptAsTyped() {
+        GoalCalculator.Plan plan = GoalCalculator.plan(
+            profile(FitnessGoal.MAINTAIN, new Profile.TargetOverride(3000, 150, 300, 90)));
+        assertThat(plan.targets().carbs()).isEqualTo(300);
+        assertThat(plan.targets().fats()).isEqualTo(90);
     }
 }

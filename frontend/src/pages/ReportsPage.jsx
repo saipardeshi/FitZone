@@ -233,7 +233,7 @@ function WeightCard({ report }) {
   const points = report.days.filter((d) => d.weightKg != null)
   const change = report.weight?.change
   const kg = toNumber(weight)
-  const valid = kg >= 20 && kg <= 300
+  const valid = kg >= 30 && kg <= 250 // same range as the profile weight
 
   return (
     <ChartCard
@@ -275,8 +275,8 @@ function WeightCard({ report }) {
           onChange={(e) => setWeight(e.target.value)}
           placeholder="Today's weight (kg)"
           aria-label="Today's weight in kg"
-          min="20"
-          max="300"
+          min="30"
+          max="250"
           className="flex-1"
         />
         <Button type="submit" icon={Save} loading={save.isPending} disabled={!valid}>

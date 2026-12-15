@@ -49,7 +49,7 @@ export function AchievementsGrid({ achievements = [] }) {
                   <Icon className="size-5" aria-hidden />
                 </span>
                 <div className="min-w-0">
-                  <p className={clsx('truncate text-sm font-semibold', a.unlocked ? 'text-ink-1' : 'text-ink-2')}>{a.title}</p>
+                  <p className={clsx('line-clamp-2 pr-3 text-sm leading-tight font-semibold', a.unlocked ? 'text-ink-1' : 'text-ink-2')}>{a.title}</p>
                   <p className="text-xs text-ink-3">{a.unlocked ? 'Unlocked' : `${num(a.progress)} / ${num(a.target)}`}</p>
                 </div>
                 {!a.unlocked && <Lock className="absolute top-2.5 right-2.5 size-3.5 text-ink-3" aria-label="Locked" />}

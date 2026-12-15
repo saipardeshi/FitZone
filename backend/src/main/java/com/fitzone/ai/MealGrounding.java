@@ -25,6 +25,10 @@ public final class MealGrounding {
     /** Units that mean "quantity is already in grams (or ml)". */
     private static final Set<String> GRAM_UNITS = Set.of("g", "gm", "gms", "gram", "grams", "ml");
 
+    /** Units that mean "quantity counts the food's own pieces" (2 roti, 1 serving of chai). */
+    private static final Set<String> PIECE_UNITS = Set.of("piece", "pieces", "pc", "pcs", "no", "nos",
+        "serving", "servings", "unit", "units");
+
     public enum ItemSource { DATABASE, AI_ESTIMATE }
 
     /** One reviewed item, ready to edit in the UI and save as a meal item. */
@@ -74,9 +78,15 @@ public final class MealGrounding {
             return grams > 0 ? food.macrosFor(grams) : null;
         }
         // PER_PIECE: one "piece" is one serving (a roti, an egg, a scoop, a cup of chai).
+        Double pieceGrams = food.servingGrams();
+        boolean knowsPieceSize = pieceGrams != null && pieceGrams > 0;
         if (inGrams) {
-            Double pieceGrams = food.servingGrams();
-            return pieceGrams != null && pieceGrams > 0 && grams > 0 ? food.macrosFor(grams / pieceGrams) : null;
+            return knowsPieceSize && grams > 0 ? food.macrosFor(grams / pieceGrams) : null;
+        }
+        // Any other unit ("1 glass chai", "1 plate idli") is not necessarily one piece: convert the
+        // AI's gram estimate into pieces, so a 250 ml glass of 150 ml-cup chai counts as 1.67 cups.
+        if (!PIECE_UNITS.contains(FoodService.normalize(p.unit())) && knowsPieceSize && p.estimatedGrams() > 0) {
+            return food.macrosFor(p.estimatedGrams() / pieceGrams);
         }
         return food.macrosFor(quantity);
     }
