@@ -39,16 +39,6 @@
             <artifactId>spring-boot-starter-data-mongodb</artifactId>
         </dependency>
 
-        <!-- JWT login: Spring Security + resource server (HS256 tokens signed with our own secret) -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-security</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-security-oauth2-resource-server</artifactId>
-        </dependency>
-
         <!-- Claude API (official Anthropic Java SDK). Called only from the backend. -->
         <dependency>
             <groupId>com.anthropic</groupId>

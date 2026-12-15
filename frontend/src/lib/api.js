@@ -1,11 +1,7 @@
 /**
  * Thin fetch wrapper for the FitZone backend.
- * - Adds the JWT from local storage to every request.
- * - Turns error responses (RFC 9457 problem details) into ApiError with a readable message.
- * - On 401 it clears the session and notifies the auth layer so the app returns to the login page.
+ * Turns error responses (RFC 9457 problem details) into ApiError with a readable message.
  */
-
-const AUTH_KEY = 'fitzone.auth'
 
 export class ApiError extends Error {
   constructor(message, status, fieldErrors = null) {
@@ -13,41 +9,6 @@ export class ApiError extends Error {
     this.name = 'ApiError'
     this.status = status
     this.fieldErrors = fieldErrors
-  }
-}
-
-// ---- session storage -------------------------------------------------------------------------
-
-export function getAuth() {
-  try {
-    const raw = localStorage.getItem(AUTH_KEY)
-    if (!raw) return null
-    const auth = JSON.parse(raw)
-    if (!auth?.token || (auth.expiresAt && new Date(auth.expiresAt) <= new Date())) {
-      localStorage.removeItem(AUTH_KEY)
-      return null
-    }
-    return auth
-  } catch {
-    return null
-  }
-}
-
-export function saveAuth(auth) {
-  localStorage.setItem(AUTH_KEY, JSON.stringify(auth))
-}
-
-export function clearAuth() {
-  localStorage.removeItem(AUTH_KEY)
-}
-
-let unauthorizedListener = null
-
-/** The auth provider registers here to hear about expired sessions. Returns an unsubscribe function. */
-export function onUnauthorized(listener) {
-  unauthorizedListener = listener
-  return () => {
-    if (unauthorizedListener === listener) unauthorizedListener = null
   }
 }
 
@@ -93,8 +54,6 @@ export async function request(path, { method = 'GET', body, params, signal, raw 
   }
 
   const headers = { Accept: 'application/json' }
-  const auth = getAuth()
-  if (auth) headers.Authorization = `Bearer ${auth.token}`
 
   let payload = body
   if (body !== undefined && !(body instanceof FormData)) {
@@ -110,11 +69,6 @@ export async function request(path, { method = 'GET', body, params, signal, raw 
     throw new ApiError(UNREACHABLE, 0)
   }
 
-  if (res.status === 401 && path !== '/auth/login') {
-    clearAuth()
-    unauthorizedListener?.()
-    throw new ApiError('Your session has ended. Please log in again.', 401)
-  }
   if (!res.ok) throw await toApiError(res)
   if (raw) return res
   if (res.status === 204) return null
@@ -127,10 +81,6 @@ export async function request(path, { method = 'GET', body, params, signal, raw 
 const json = (method, body) => ({ method, body })
 
 export const api = {
-  // auth
-  login: (username, password) => request('/auth/login', json('POST', { username, password })),
-  me: () => request('/auth/me'),
-
   // dashboard + profile
   summary: (date) => request('/summary', { params: { date } }),
   profile: () => request('/profile'),
@@ -185,7 +135,7 @@ export const api = {
   workoutSuggestion: (date, refresh = false) => request('/ai/workout-suggestion', { params: { date, refresh } }),
 }
 
-/** Downloads a CSV export (needs the auth header, so a plain link won't do). */
+/** Downloads a CSV export. Fetched first (not a plain link) so errors show as a readable message. */
 export async function downloadCsv(type, from, to) {
   const res = await request(`/export/${type}.csv`, { params: { from, to }, raw: true })
   const blob = await res.blob()
