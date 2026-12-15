@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Button } from '../components/ui/Button'
 import { Card, CardHeader } from '../components/ui/Card'
 import { DatePicker } from '../components/ui/DatePicker'
+import { Fab } from '../components/ui/Fab'
 import { PageHeader } from '../components/ui/PageHeader'
 import { EmptyState, ErrorState, Skeleton } from '../components/ui/States'
 import { BodyMap } from '../features/body/BodyMap'
@@ -18,7 +19,7 @@ import { useSelectedDate } from '../lib/selected-date'
 export default function WorkoutPage() {
   const { date, setDate } = useSelectedDate()
   const { data: summary, isPending, error, refetch, isPlaceholderData } = useSummary(date)
-  // { workout?, template? } while the workout sheet is open
+  // { workout?, template?, date? } while the workout sheet is open (date overrides the picker's day)
   const [sheet, setSheet] = useState(null)
   const [lastSheet, setLastSheet] = useState(null)
   const open = (props) => {
@@ -36,12 +37,16 @@ export default function WorkoutPage() {
         actions={
           <>
             <DatePicker value={date} onChange={setDate} />
-            <Button variant="orange" icon={Plus} onClick={() => open({})}>
-              Log workout
-            </Button>
+            {/* On phones this action is the floating button instead */}
+            <span className="hidden lg:contents">
+              <Button variant="orange" icon={Plus} onClick={() => open({})}>
+                Log workout
+              </Button>
+            </span>
           </>
         }
       />
+      <Fab icon={Plus} label="Log workout" variant="orange" onClick={() => open({})} />
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className={clsx('space-y-5 transition-opacity', isPlaceholderData && 'opacity-60')}>
@@ -83,14 +88,14 @@ export default function WorkoutPage() {
 
         <div className="space-y-5">
           <RestTimer />
-          <WorkoutSuggestionCard onUse={(template) => open({ template })} />
+          <WorkoutSuggestionCard onUse={(template, planDate) => open({ template, date: planDate })} />
         </div>
       </div>
 
       <AddWorkoutSheet
         open={!!sheet}
         onClose={() => setSheet(null)}
-        date={date}
+        date={sheetProps.date ?? date}
         workout={sheetProps.workout}
         template={sheetProps.template}
       />

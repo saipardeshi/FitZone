@@ -11,12 +11,13 @@ const VARIANTS = {
   danger: 'border border-critical/40 bg-critical/15 text-ink-1 hover:bg-critical/25',
 }
 
+// Small sizes grow on phones (below 640px) so fingers can hit them.
 const SIZES = {
-  sm: 'h-8 gap-1.5 rounded-lg px-3 text-sm',
-  md: 'h-10 gap-2 rounded-xl px-4 text-sm',
+  sm: 'h-9 gap-1.5 rounded-lg px-3 text-sm sm:h-8',
+  md: 'h-11 gap-2 rounded-xl px-4 text-sm sm:h-10',
   lg: 'h-12 gap-2 rounded-2xl px-5 text-base',
-  icon: 'size-10 rounded-xl',
-  'icon-sm': 'size-8 rounded-lg',
+  icon: 'size-11 rounded-xl sm:size-10',
+  'icon-sm': 'size-10 rounded-lg sm:size-8',
 }
 
 /** Button with press feedback. `icon` is a lucide component shown before the label. */

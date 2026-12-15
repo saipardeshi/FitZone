@@ -9,7 +9,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * The Claude API key comes from an environment variable.
  */
 @ConfigurationProperties(prefix = "fitzone")
-public record AppProperties(String zone, Ai ai, Cors cors) {
+public record AppProperties(String zone, List<String> allowedHosts, Ai ai) {
 
     /**
      * Claude settings.
@@ -21,7 +21,4 @@ public record AppProperties(String zone, Ai ai, Cors cors) {
      * @param refusalFallback retry a refused request on a fallback model (server-side, beta)
      */
     public record Ai(String apiKey, String model, String effort, long maxTokens, boolean refusalFallback) {}
-
-    /** Origins allowed to call the API from a browser (the Vite dev server, your deployed frontend). */
-    public record Cors(List<String> allowedOrigins) {}
 }

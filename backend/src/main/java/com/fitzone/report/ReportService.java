@@ -116,11 +116,12 @@ public class ReportService {
             : new WeightChange(ws.getFirst(), ws.getLast(), Macros.round1(ws.getLast() - ws.getFirst()));
 
         int workoutDays = (int) trained.values().stream().filter(ReportService::isWorkout).count();
+        Streaks.Streak streak = streak(); // computed once, shared with the achievements
 
         return new Report(range, dr.from(), dr.to(), targets, points, avg, daysLogged, workoutDays,
             (int) points.stream().filter(DayPoint::caloriesHit).count(),
             (int) points.stream().filter(DayPoint::proteinHit).count(),
-            byCategory, ExpenseService.sum(spend), weight, streak(), achievements());
+            byCategory, ExpenseService.sum(spend), weight, streak, achievements(streak));
     }
 
     /** One entry per day of the month, for the history calendar. */
@@ -133,7 +134,8 @@ public class ReportService {
 
         return dr.days().stream().map(d -> {
             Macros m = nutrition.get(d);
-            return new CalendarDay(d, m != null, trained.containsKey(d), spendDays.contains(d),
+            // A logged rest day is not a workout (same rule as the reports)
+            return new CalendarDay(d, m != null, isWorkout(trained.getOrDefault(d, Set.of())), spendDays.contains(d),
                 m == null ? 0 : m.calories(),
                 m != null && GoalCheck.caloriesHit(m, targets),
                 m != null && GoalCheck.proteinHit(m, targets),
@@ -149,12 +151,16 @@ public class ReportService {
     }
 
     public List<Achievements.Achievement> achievements() {
+        return achievements(streak());
+    }
+
+    private List<Achievements.Achievement> achievements(Streaks.Streak streak) {
         Macros targets = profiles.targets();
         Map<LocalDate, Macros> all = meals.allDailyTotals();
         long proteinDays = all.values().stream().filter(m -> GoalCheck.proteinHit(m, targets)).count();
         long calorieDays = all.values().stream().filter(m -> GoalCheck.caloriesHit(m, targets)).count();
         Achievements.Stats stats = new Achievements.Stats(
-            all.size(), streak().best(), workoutDayCount(), proteinDays, calorieDays,
+            all.size(), streak.best(), workoutDayCount(), proteinDays, calorieDays,
             meals.countAiLogged(), weights.count());
         return Achievements.evaluate(stats);
     }

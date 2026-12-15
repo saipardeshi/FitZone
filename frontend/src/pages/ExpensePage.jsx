@@ -6,6 +6,7 @@ import { AnimatedNumber } from '../components/ui/AnimatedNumber'
 import { Button } from '../components/ui/Button'
 import { Card, CardHeader } from '../components/ui/Card'
 import { DatePicker } from '../components/ui/DatePicker'
+import { Fab } from '../components/ui/Fab'
 import { PageHeader } from '../components/ui/PageHeader'
 import { ProgressBar } from '../components/ui/Progress'
 import { EmptyState, ErrorState, Skeleton, StatusBadge } from '../components/ui/States'
@@ -43,12 +44,16 @@ export default function ExpensePage() {
         actions={
           <>
             <DatePicker value={date} onChange={setDate} />
-            <Button icon={Plus} onClick={() => open({})}>
-              Add expense
-            </Button>
+            {/* On phones this action is the floating button instead */}
+            <span className="hidden lg:contents">
+              <Button icon={Plus} onClick={() => open({})}>
+                Add expense
+              </Button>
+            </span>
           </>
         }
       />
+      <Fab icon={Plus} label="Add expense" onClick={() => open({})} />
 
       {totals.error && !t ? (
         <ErrorState error={totals.error} onRetry={totals.refetch} />
