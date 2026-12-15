@@ -37,20 +37,30 @@ export function ExpenseList({ expenses, selectedDate, onEdit }) {
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, x: -20 }}
-                      className="flex items-center gap-3 rounded-2xl border border-line bg-white/[0.03] px-3 py-2.5"
+                      className="flex items-center gap-1 rounded-2xl border border-line bg-white/[0.03] pr-1.5 transition-colors active:bg-white/[0.06]"
                     >
-                      <span
-                        className="grid grid-cols-1 size-9 shrink-0 place-items-center rounded-xl"
-                        style={{ background: `${cat.color}22`, boxShadow: `inset 0 0 0 1px ${cat.color}55` }}
+                      {/* The whole row opens the editor, so phones don't need a separate edit button */}
+                      <button
+                        type="button"
+                        onClick={() => onEdit(e)}
+                        title="Edit expense"
+                        className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl py-2.5 pl-3 text-left"
                       >
-                        <Icon className="size-[18px]" style={{ color: cat.color }} aria-hidden />
+                        <span
+                          className="grid size-9 shrink-0 place-items-center rounded-xl"
+                          style={{ background: `${cat.color}22`, boxShadow: `inset 0 0 0 1px ${cat.color}55` }}
+                        >
+                          <Icon className="size-[18px]" style={{ color: cat.color }} aria-hidden />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-sm font-medium text-ink-1">{cat.label}</span>
+                          {e.note && <span className="block truncate text-xs text-ink-2">{e.note}</span>}
+                        </span>
+                        <span className="shrink-0 text-sm font-semibold">{rupeesExact(e.amount)}</span>
+                      </button>
+                      <span className="hidden sm:contents">
+                        <IconButton label="Edit expense" icon={Pencil} size="icon-sm" onClick={() => onEdit(e)} />
                       </span>
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-medium text-ink-1">{cat.label}</p>
-                        {e.note && <p className="truncate text-xs text-ink-2">{e.note}</p>}
-                      </div>
-                      <span className="text-sm font-semibold">{rupeesExact(e.amount)}</span>
-                      <IconButton label="Edit expense" icon={Pencil} size="icon-sm" onClick={() => onEdit(e)} />
                       <ConfirmButton
                         label="Delete expense"
                         loading={remove.isPending && remove.variables === e.id}

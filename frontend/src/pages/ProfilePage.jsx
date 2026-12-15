@@ -54,7 +54,9 @@ export default function ProfilePage() {
           <Skeleton className="h-96 rounded-3xl" />
         </div>
       ) : (
-        <ProfileForm view={data} />
+        // Re-create the form when the saved profile changes (e.g. a weigh-in on Reports updated the
+        // weight), so saving never writes old values back.
+        <ProfileForm key={data.profile?.updatedAt ?? 'new'} view={data} />
       )}
       <AiStatusCard />
     </>

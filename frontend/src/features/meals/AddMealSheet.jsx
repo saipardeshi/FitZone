@@ -31,6 +31,13 @@ export function AddMealSheet({ open, onClose, date, mealType, meal, initial }) {
 
 function MealForm({ date, defaultType, meal, initial, onDone }) {
   const [mealType, setMealType] = useState(meal?.mealType ?? initial?.mealType ?? defaultType ?? mealTypeForNow())
+  // True once the meal type was set on purpose (editing, opened from a meal card, or tapped a chip);
+  // until then the AI's suggested meal type may replace the time-of-day guess.
+  const [typeChosen, setTypeChosen] = useState(Boolean(meal || initial?.mealType || defaultType))
+  const chooseType = (type) => {
+    setMealType(type)
+    setTypeChosen(true)
+  }
   const [rows, setRows] = useState(() => meal?.items.map((item) => rowFromItem(item)) ?? initial?.rows ?? [])
   const [source, setSource] = useState(meal?.source ?? initial?.source ?? 'MANUAL')
   const [note, setNote] = useState(meal?.note ?? '')
@@ -48,7 +55,7 @@ function MealForm({ date, defaultType, meal, initial, onDone }) {
 
   const onAiParsed = (result) => {
     setRows((current) => [...current, ...result.rows])
-    if (!rows.length && result.mealType) setMealType(result.mealType)
+    if (!typeChosen && result.mealType) chooseType(result.mealType)
     if (source === 'MANUAL') setSource(result.source)
     setAiInfo({ notes: result.notes, warnings: result.warnings })
     setAiOpen(false)
@@ -71,7 +78,7 @@ function MealForm({ date, defaultType, meal, initial, onDone }) {
 
   return (
     <form onSubmit={submit} className="space-y-6 pt-1">
-      <ChipGroup options={MEAL_TYPES} value={mealType} onChange={setMealType} label="Meal type" />
+      <ChipGroup options={MEAL_TYPES} value={mealType} onChange={chooseType} label="Meal type" />
 
       {/* AI quick fill */}
       <section className="rounded-2xl border border-lime/20 bg-lime/[0.04] p-3">

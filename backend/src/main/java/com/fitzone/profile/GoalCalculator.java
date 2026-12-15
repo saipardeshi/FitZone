@@ -65,11 +65,15 @@ public final class GoalCalculator {
         if (o == null) {
             return s;
         }
-        return new Macros(
-            o.calories() != null ? o.calories() : s.calories(),
-            o.protein() != null ? o.protein() : s.protein(),
-            o.carbs() != null ? o.carbs() : s.carbs(),
-            o.fats() != null ? o.fats() : s.fats());
+        double calories = o.calories() != null ? o.calories() : s.calories();
+        double protein = o.protein() != null ? o.protein() : s.protein();
+        // Macros left blank are re-derived so the targets still add up to the calorie target:
+        // fats stay 25% of (custom) calories, carbs take whatever energy is left.
+        double fats = o.fats() != null ? o.fats()
+            : o.calories() != null ? Math.round(calories * 0.25 / 9) : s.fats();
+        double carbs = o.carbs() != null ? o.carbs()
+            : Math.max(0, Math.round((calories - protein * 4 - fats * 9) / 4));
+        return new Macros(calories, protein, carbs, fats);
     }
 
     private static double roundTo(double value, int step) {

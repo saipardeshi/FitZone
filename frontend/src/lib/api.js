@@ -53,7 +53,9 @@ export async function request(path, { method = 'GET', body, params, signal, raw 
     if (value !== undefined && value !== null && value !== '') url.searchParams.set(key, value)
   }
 
-  const headers = { Accept: 'application/json' }
+  // X-FitZone proves the call comes from this app: the backend rejects requests without it,
+  // which stops other websites from using the API through your browser.
+  const headers = { Accept: 'application/json', 'X-FitZone': '1' }
 
   let payload = body
   if (body !== undefined && !(body instanceof FormData)) {

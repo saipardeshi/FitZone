@@ -23,7 +23,8 @@ export function AppShell() {
       <Sidebar />
       <TopBar />
       <main className="relative z-10 lg:pl-64">
-        <div className="mx-auto w-full max-w-6xl px-4 pt-4 pb-32 sm:px-6 lg:px-10 lg:pt-10 lg:pb-12">
+        {/* Bottom padding on phones clears the bottom nav and the floating action button */}
+        <div className="mx-auto w-full max-w-6xl px-4 pt-4 pb-44 sm:px-6 lg:px-10 lg:pt-10 lg:pb-12">
           <AnimatedOutlet />
         </div>
       </main>

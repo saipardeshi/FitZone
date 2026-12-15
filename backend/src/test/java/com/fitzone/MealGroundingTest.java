@@ -41,6 +41,19 @@ class MealGroundingTest {
     }
 
     @Test
+    void perPieceFoodInAnotherUnitIsConvertedThroughGrams() {
+        // "1 plate roti" estimated at 120 g = 3 rotis of 40 g, not 1
+        ParsedMealItem item = MealGrounding.ground(
+            List.of(food("Roti", "Roti", 1, "plate", 120, 0, 0, 0, 0)), INDEX).getFirst();
+        assertThat(item.source()).isEqualTo(ItemSource.DATABASE);
+        assertThat(item.calories()).isEqualTo(336);
+        // Without a gram estimate, fall back to counting pieces
+        ParsedMealItem noGrams = MealGrounding.ground(
+            List.of(food("Roti", "Roti", 2, "plate", 0, 0, 0, 0, 0)), INDEX).getFirst();
+        assertThat(noGrams.calories()).isEqualTo(224);
+    }
+
+    @Test
     void per100gFoodUsesEstimatedGramsForBowls() {
         ParsedMealItem item = MealGrounding.ground(
             List.of(food("Dal", "", 1, "bowl", 150, 0, 0, 0, 0)), INDEX).getFirst();

@@ -27,7 +27,7 @@ export function DatePicker({ value, onChange, max = todayISO() }) {
       <button
         type="button"
         onClick={openPicker}
-        className="relative inline-flex h-8 min-w-[8.5rem] items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium text-ink-1 hover:bg-white/[0.06]"
+        className="relative inline-flex h-10 min-w-[8.5rem] sm:h-8 items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium text-ink-1 hover:bg-white/[0.06]"
       >
         <CalendarDays className="size-4 text-lime" aria-hidden />
         {relativeDay(value)}
