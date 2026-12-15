@@ -41,13 +41,13 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      '/api': 'http://localhost:8080',
+      '/api': 'http://127.0.0.1:8080', // the backend listens only on this computer
     },
   },
   preview: {
     port: 4173,
     proxy: {
-      '/api': 'http://localhost:8080',
+      '/api': 'http://127.0.0.1:8080', // the backend listens only on this computer
     },
   },
 })

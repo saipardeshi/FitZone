@@ -1,19 +1,15 @@
 package com.fitzone.config;
 
-import java.time.Duration;
 import java.util.List;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
  * Typed view of every {@code fitzone.*} setting in application.properties.
- * Secrets (password, JWT secret, Claude API key) come from environment variables.
+ * The Claude API key comes from an environment variable.
  */
 @ConfigurationProperties(prefix = "fitzone")
-public record AppProperties(String zone, Auth auth, Ai ai, Cors cors) {
-
-    /** Single-user login. */
-    public record Auth(String username, String password, String jwtSecret, Duration tokenTtl) {}
+public record AppProperties(String zone, Ai ai, Cors cors) {
 
     /**
      * Claude settings.

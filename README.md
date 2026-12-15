@@ -38,25 +38,15 @@ Option B, install MongoDB Community Server as a Windows service:
 winget install MongoDB.Server
 ```
 
-### 2.2 Set secrets as environment variables
+### 2.2 Set your Claude API key
 
-These last for the current PowerShell window:
+This lasts for the current PowerShell window:
 
 ```powershell
 $env:ANTHROPIC_API_KEY = "sk-ant-...your key..."
 ```
 
-```powershell
-$env:FITZONE_PASSWORD = "choose-a-password"
-```
-
-Generate a JWT signing secret (keeps you logged in across restarts):
-
-```powershell
-$b = New-Object byte[] 48; [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); $env:FITZONE_JWT_SECRET = [Convert]::ToBase64String($b)
-```
-
-To keep a variable permanently (new windows pick it up):
+To keep it permanently (new windows pick it up):
 
 ```powershell
 [Environment]::SetEnvironmentVariable("ANTHROPIC_API_KEY", "sk-ant-...your key...", "User")
@@ -103,7 +93,9 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173 and log in with `FITZONE_USERNAME` / `FITZONE_PASSWORD` (default `admin` / `fitzone123`).
+Open http://localhost:5173. There is no login: the app opens straight on the dashboard.
+
+> **No login, so keep it private.** The backend only accepts connections from this computer (`server.address=127.0.0.1`). Your phone reaches it through the frontend dev server (3.2), so only use `--host` on a Wi-Fi network you trust: anyone on it could open the app and use your Claude credits.
 
 The dev server forwards every `/api/...` request to `http://localhost:8080`, so the browser only ever talks to one address and no CORS setup is needed. If the backend is not running you'll see "Can't reach the FitZone server".
 
@@ -151,24 +143,23 @@ All settings are in `backend/src/main/resources/application.properties`. Secrets
 |---|---|---|
 | `MONGODB_URI` | `mongodb://localhost:27017/fitzone` | Database (works with MongoDB Atlas too) |
 | `ANTHROPIC_API_KEY` | (empty) | Claude API key, used only on the server |
-| `FITZONE_USERNAME` / `FITZONE_PASSWORD` | `admin` / `fitzone123` | The single login |
-| `FITZONE_JWT_SECRET` | random per start | Signs login tokens (7-day expiry) |
 | `FITZONE_AI_MODEL` | `claude-opus-5-5` | Claude model |
 | `FITZONE_AI_EFFORT` | `medium` | `low` is faster/cheaper, `high` more thorough |
 | `FITZONE_ZONE` | `Asia/Kolkata` | Time zone that defines "today" |
 | `FITZONE_CORS_ORIGINS` | `http://localhost:5173,...` | Frontend URLs allowed to call the API |
 | `PORT` | `8080` | HTTP port |
+| `FITZONE_BIND_ADDRESS` | `127.0.0.1` | Who can reach the API. Keep the default: there is no login |
 
 ---
 
 ## 5. API
 
-Every `/api/**` call except login and health needs `Authorization: Bearer <token>`.
+There is no login; the API is meant for your own computer only.
 Dates are `YYYY-MM-DD`. Errors are JSON: `{ "status": 400, "detail": "...", "fieldErrors": { ... } }`.
 
 | Area | Endpoints |
 |---|---|
-| Auth | `POST /api/auth/login`, `GET /api/auth/me`, `GET /api/health` (public) |
+| Health | `GET /api/health` |
 | Profile & goals | `GET /api/profile`, `PUT /api/profile`, `POST /api/profile/calculate` (BMR/TDEE preview) |
 | Foods | `GET /api/foods?q=`, `GET /api/foods/{id}`, `GET /api/foods/{id}/nutrition?quantity=`, `POST/PUT/DELETE /api/foods` (custom foods) |
 | Meals | `GET /api/meals?date=` or `?from=&to=`, `GET/POST/PUT/DELETE /api/meals[/{id}]` |
@@ -206,12 +197,11 @@ frontend/
 ├── public/                 logo.svg and the generated app icons
 └── src/
     ├── main.jsx            Fonts, global CSS, <App/>
-    ├── App.jsx             Routes, login guard, lazy-loaded pages, providers
+    ├── App.jsx             Routes, lazy-loaded pages, providers
     ├── index.css           Design system: colours, fonts, glass cards, grain, skeletons, form fields
     ├── lib/                No UI here
-    │   ├── api.js          Every backend call, login token, readable error messages
+    │   ├── api.js          Every backend call, readable error messages
     │   ├── queries.js      TanStack Query hooks, and which screens refresh after a save
-    │   ├── auth.jsx        Login state, auto-logout when the token expires
     │   ├── selected-date.jsx  The day being viewed, shared by Home/Food/Workout/Expense
     │   ├── constants.js    Meal types, body parts, expense categories, chart colours
     │   ├── foodRows.js     Meal item maths (rescale macros when the quantity changes)

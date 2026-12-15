@@ -1,9 +1,8 @@
 import clsx from 'clsx'
-import { ChartColumn, Dumbbell, House, LogOut, Sparkles, UserRound, Utensils, Wallet } from 'lucide-react'
+import { ChartColumn, Dumbbell, House, Sparkles, UserRound, Utensils, Wallet } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import { NavLink, useLocation, useOutlet } from 'react-router'
-import { useAuth } from '../../lib/auth'
 import { Logo } from '../Logo'
 
 /** Main navigation, in the order of the spec. */
@@ -16,7 +15,7 @@ export const NAV_ITEMS = [
   { to: '/coach', label: 'AI Coach', icon: Sparkles },
 ]
 
-/** Layout for signed-in pages: sidebar on desktop, top bar + bottom nav on phones. */
+/** App layout: sidebar on desktop, top bar + bottom nav on phones. */
 export function AppShell() {
   return (
     <div className="relative min-h-dvh">
@@ -58,7 +57,6 @@ function AnimatedOutlet() {
 }
 
 function Sidebar() {
-  const { logout } = useAuth()
   return (
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-line bg-white/[0.025] px-4 py-6 shadow-[inset_-1px_0_0_rgb(255_255_255/0.03)] backdrop-blur-2xl lg:flex">
       <NavLink to="/" className="mb-10 px-2" aria-label="FitZone home">
@@ -71,14 +69,6 @@ function Sidebar() {
       </nav>
       <div className="flex flex-col gap-1 border-t border-line pt-4">
         <SidebarLink to="/profile" label="Profile & goals" icon={UserRound} />
-        <button
-          type="button"
-          onClick={logout}
-          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-ink-2 transition-colors hover:bg-white/[0.05] hover:text-ink-1"
-        >
-          <LogOut className="size-[18px]" aria-hidden />
-          Log out
-        </button>
       </div>
     </aside>
   )

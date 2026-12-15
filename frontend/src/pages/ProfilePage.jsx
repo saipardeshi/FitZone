@@ -1,6 +1,6 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import clsx from 'clsx'
-import { Calculator, LogOut, Save, Sparkles, Target, UserRound, Wallet } from 'lucide-react'
+import { Calculator, Save, Sparkles, Target, UserRound, Wallet } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '../components/ui/Button'
 import { Card, CardHeader } from '../components/ui/Card'
@@ -9,7 +9,6 @@ import { Field, Input, NumberInput, Select } from '../components/ui/Field'
 import { PageHeader } from '../components/ui/PageHeader'
 import { ErrorState, Skeleton, StatusBadge } from '../components/ui/States'
 import { api } from '../lib/api'
-import { useAuth } from '../lib/auth'
 import { ACTIVITY_LEVELS, GENDERS, GOALS, MACROS, STATUS } from '../lib/constants'
 import { num, toNumber } from '../lib/format'
 import { useDebouncedValue } from '../lib/hooks'
@@ -57,7 +56,7 @@ export default function ProfilePage() {
       ) : (
         <ProfileForm view={data} />
       )}
-      <AccountCard />
+      <AiStatusCard />
     </>
   )
 }
@@ -274,15 +273,15 @@ function ProfileForm({ view }) {
   )
 }
 
-function AccountCard() {
-  const { auth, logout } = useAuth()
+/** Shows whether the backend has a Claude API key, so it's clear why AI features may be off. */
+function AiStatusCard() {
   const { data: status } = useAiStatus()
   return (
     <Card className="mt-5">
       <div className="flex flex-wrap items-center gap-4">
         <div className="flex-1">
-          <p className="text-sm text-ink-2">Signed in as</p>
-          <p className="font-medium">{auth?.username}</p>
+          <p className="text-sm text-ink-2">AI features</p>
+          <p className="font-medium">Meal logger, coach, insights and workout plans</p>
         </div>
         {status &&
           (status.configured ? (
@@ -294,9 +293,6 @@ function AccountCard() {
               AI off: ANTHROPIC_API_KEY not set
             </StatusBadge>
           ))}
-        <Button variant="secondary" icon={LogOut} onClick={logout}>
-          Log out
-        </Button>
       </div>
     </Card>
   )
