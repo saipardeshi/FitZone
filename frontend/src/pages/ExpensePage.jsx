@@ -14,7 +14,7 @@ import { AddExpenseSheet } from '../features/expenses/AddExpenseSheet'
 import { ExpenseList } from '../features/expenses/ExpenseList'
 import { EXPENSE_CATEGORIES, STATUS } from '../lib/constants'
 import { formatMonth, monthOf, relativeDay } from '../lib/dates'
-import { rupees, toNumber } from '../lib/format'
+import { count, rupees, toNumber } from '../lib/format'
 import { useExpenseTotals, useMonthExpenses, useProfile } from '../lib/queries'
 import { useSelectedDate } from '../lib/selected-date'
 
@@ -106,7 +106,7 @@ export default function ExpensePage() {
         </Card>
 
         <Card>
-          <CardHeader title="This month" subtitle={`${list.data?.length ?? 0} entries`} icon={Receipt} />
+          <CardHeader title="This month" subtitle={count(list.data?.length ?? 0, 'entry', 'entries')} icon={Receipt} />
           {list.error && !list.data ? (
             <ErrorState error={list.error} onRetry={list.refetch} compact />
           ) : !list.data ? (

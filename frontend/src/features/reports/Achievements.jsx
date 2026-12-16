@@ -25,7 +25,7 @@ export function AchievementsGrid({ achievements = [] }) {
   return (
     <Card>
       <CardHeader title="Achievements" subtitle={`${unlocked} of ${achievements.length} unlocked`} icon={Award} />
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
         {achievements.map((a, i) => {
           const Icon = ICONS[a.icon] ?? Award
           return (
@@ -39,7 +39,9 @@ export function AchievementsGrid({ achievements = [] }) {
                 a.unlocked ? 'border-lime/40 bg-lime/[0.07] shadow-[0_0_24px_-10px_rgb(198_255_61/0.6)]' : 'border-line bg-white/[0.02]',
               )}
             >
-              <div className="flex items-center gap-2.5">
+              {/* Phones: icon above the title, so a title like "Calorie Commander" gets the full card width
+                  (beside the icon only ~65 px is left and long words were cut off). */}
+              <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-2.5">
                 <span
                   className={clsx(
                     'grid size-10 shrink-0 place-items-center rounded-xl',
@@ -48,8 +50,8 @@ export function AchievementsGrid({ achievements = [] }) {
                 >
                   <Icon className="size-5" aria-hidden />
                 </span>
-                <div className="min-w-0">
-                  <p className={clsx('line-clamp-2 pr-3 text-sm leading-tight font-semibold', a.unlocked ? 'text-ink-1' : 'text-ink-2')}>{a.title}</p>
+                <div className="w-full min-w-0 sm:w-auto">
+                  <p className={clsx('line-clamp-2 text-sm leading-tight font-semibold wrap-break-word sm:pr-3', a.unlocked ? 'text-ink-1' : 'text-ink-2')}>{a.title}</p>
                   <p className="text-xs text-ink-3">{a.unlocked ? 'Unlocked' : `${num(a.progress)} / ${num(a.target)}`}</p>
                 </div>
                 {!a.unlocked && <Lock className="absolute top-2.5 right-2.5 size-3.5 text-ink-3" aria-label="Locked" />}
