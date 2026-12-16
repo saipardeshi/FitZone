@@ -1,0 +1,19 @@
+# Render Blueprint (https://render.com/docs/blueprint-spec): one free web service built from the Dockerfile.
+# In Render: New + > Blueprint > pick this repository. Render asks for the values marked "sync: false".
+# Add ANTHROPIC_API_KEY later under the service's Environment tab if you want the AI features.
+services:
+  - type: web
+    name: fitzone
+    runtime: docker
+    plan: free
+    region: singapore # closest free region to India; put the MongoDB Atlas cluster in Singapore too
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: FITZONE_PASSWORD
+        sync: false
+      - key: FITZONE_ZONE
+        value: Asia/Kolkata
