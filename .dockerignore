@@ -1,0 +1,14 @@
+# Keep the Docker build context small and free of local or secret files.
+.git
+.github
+.vscode
+.idea
+**/node_modules
+frontend/dist
+frontend/dev-dist
+backend/target
+backend/src/main/resources/static
+**/.env
+**/.env.*
+**/*.local
+**/application-local.properties

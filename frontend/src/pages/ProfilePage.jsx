@@ -1,7 +1,8 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import clsx from 'clsx'
-import { Calculator, Save, Sparkles, Target, UserRound, Wallet } from 'lucide-react'
+import { Calculator, Lock, Save, Sparkles, Target, UserRound, Wallet } from 'lucide-react'
 import { useState } from 'react'
+import { useAccess } from '../components/AccessGate'
 import { Button } from '../components/ui/Button'
 import { Card, CardHeader } from '../components/ui/Card'
 import { ChipGroup } from '../components/ui/Chips'
@@ -59,6 +60,7 @@ export default function ProfilePage() {
         <ProfileForm key={data.profile?.updatedAt ?? 'new'} view={data} />
       )}
       <AiStatusCard />
+      <DeviceLockCard />
     </>
   )
 }
@@ -272,6 +274,25 @@ function ProfileForm({ view }) {
         </Card>
       </div>
     </form>
+  )
+}
+
+/** Hosted FitZone only: lock this device again (e.g. after using a friend's phone). */
+function DeviceLockCard() {
+  const { required, lock } = useAccess()
+  if (!required) return null
+  return (
+    <Card className="mt-5">
+      <div className="flex flex-wrap items-center gap-4">
+        <div className="flex-1">
+          <p className="text-sm text-ink-2">This device</p>
+          <p className="font-medium">Unlocked with the FitZone password</p>
+        </div>
+        <Button variant="secondary" icon={Lock} onClick={lock}>
+          Lock
+        </Button>
+      </div>
+    </Card>
   )
 }
 

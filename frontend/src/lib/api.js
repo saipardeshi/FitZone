@@ -3,6 +3,8 @@
  * Turns error responses (RFC 9457 problem details) into ApiError with a readable message.
  */
 
+import { getToken, signalLocked } from './access'
+
 export class ApiError extends Error {
   constructor(message, status, fieldErrors = null) {
     super(message)
@@ -17,6 +19,7 @@ export class ApiError extends Error {
 const UNREACHABLE = "Can't reach the FitZone server. Is the backend running on port 8080?"
 
 function fallbackMessage(status) {
+  if (status === 401) return 'Enter the FitZone password to continue.'
   if (status === 403) return "You don't have permission to do that."
   if (status === 404) return 'Not found.'
   if (status === 413) return 'That file is too large.'
@@ -56,6 +59,9 @@ export async function request(path, { method = 'GET', body, params, signal, raw 
   // X-FitZone proves the call comes from this app: the backend rejects requests without it,
   // which stops other websites from using the API through your browser.
   const headers = { Accept: 'application/json', 'X-FitZone': '1' }
+  // Device token from the password screen (hosted FitZone only; see lib/access.js).
+  const token = getToken()
+  if (token) headers.Authorization = `Bearer ${token}`
 
   let payload = body
   if (body !== undefined && !(body instanceof FormData)) {
@@ -71,7 +77,12 @@ export async function request(path, { method = 'GET', body, params, signal, raw 
     throw new ApiError(UNREACHABLE, 0)
   }
 
-  if (!res.ok) throw await toApiError(res)
+  if (!res.ok) {
+    // The server wants the password (first visit, expired token, or the password changed): show the
+    // password screen. A wrong password on that screen is also a 401, so it doesn't count here.
+    if (res.status === 401 && path !== '/access') signalLocked()
+    throw await toApiError(res)
+  }
   if (raw) return res
   if (res.status === 204) return null
   const text = await res.text()
@@ -83,6 +94,10 @@ export async function request(path, { method = 'GET', body, params, signal, raw 
 const json = (method, body) => ({ method, body })
 
 export const api = {
+  // app password (hosted FitZone only)
+  access: () => request('/access'),
+  unlock: (password) => request('/access', json('POST', { password })),
+
   // dashboard + profile
   summary: (date) => request('/summary', { params: { date } }),
   profile: () => request('/profile'),
