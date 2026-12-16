@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { MotionConfig } from 'motion/react'
 import { Suspense, lazy } from 'react'
 import { RouterProvider, createBrowserRouter } from 'react-router'
+import { AccessGate } from './components/AccessGate'
 import { DumbbellLoader } from './components/DumbbellLoader'
 import { AppShell } from './components/layout/AppShell'
 import { ToastProvider } from './components/ui/Toast'
@@ -29,7 +30,8 @@ const queryClient = new QueryClient({
 
 const page = (element) => <Suspense fallback={<DumbbellLoader />}>{element}</Suspense>
 
-// No login screen: FitZone is a single-user app that runs on your own computer.
+// No login on your own computer. A hosted copy (FITZONE_PASSWORD set) asks for its password once per
+// device: see AccessGate.
 const router = createBrowserRouter([
   {
     element: (
@@ -55,7 +57,9 @@ export function App() {
     <QueryClientProvider client={queryClient}>
       <ToastProvider>
         <MotionConfig reducedMotion="user">
-          <RouterProvider router={router} />
+          <AccessGate>
+            <RouterProvider router={router} />
+          </AccessGate>
         </MotionConfig>
       </ToastProvider>
     </QueryClientProvider>

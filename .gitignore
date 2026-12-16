@@ -1,5 +1,7 @@
 # Build output
 backend/target/
+# The Docker build copies the built frontend here; never commit it
+backend/src/main/resources/static/
 frontend/node_modules/
 frontend/dist/
 

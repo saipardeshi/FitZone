@@ -36,7 +36,10 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(ApiException.class)
     public ProblemDetail handleApi(ApiException ex) {
         if (ex.status().is5xxServerError()) {
-            log.warn("{}: {}", ex.status(), ex.getMessage(), ex.getCause());
+            // These are known, already-classified failures (mostly the Claude API): one line with the cause
+            // is enough. A stack trace per click (e.g. "no API key") only buries real errors in the log.
+            Throwable cause = ex.getCause();
+            log.warn("{}: {}{}", ex.status(), ex.getMessage(), cause == null ? "" : " [" + cause.getMessage() + "]");
         }
         return ProblemDetail.forStatusAndDetail(ex.status(), ex.getMessage());
     }
@@ -85,8 +88,8 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @Override
     protected ResponseEntity<Object> handleMaxUploadSizeExceededException(MaxUploadSizeExceededException ex,
             HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-        ProblemDetail pd = ProblemDetail.forStatusAndDetail(HttpStatus.PAYLOAD_TOO_LARGE,
+        ProblemDetail pd = ProblemDetail.forStatusAndDetail(HttpStatus.CONTENT_TOO_LARGE,
             "Photo is too large. Please use an image under 5 MB.");
-        return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE).body(pd);
+        return ResponseEntity.status(HttpStatus.CONTENT_TOO_LARGE).body(pd);
     }
 }

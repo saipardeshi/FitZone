@@ -32,7 +32,7 @@ import { WeeklyInsightCard } from '../features/reports/WeeklyInsightCard'
 import { api } from '../lib/api'
 import { CHART, EXPENSE_CATEGORIES, MACROS } from '../lib/constants'
 import { addMonths, formatDate, formatMonth, monthOf, todayISO } from '../lib/dates'
-import { num, rupees, toNumber } from '../lib/format'
+import { count, num, rupees, toNumber } from '../lib/format'
 import { useCalendar, useReport, useSaveMutation } from '../lib/queries'
 
 const RANGES = [
@@ -79,7 +79,7 @@ export default function ReportsPage() {
 
             <ChartCard
               title="Protein trend"
-              subtitle={`Goal ${num(report.targets.protein)} g · hit on ${report.proteinGoalHitDays} days`}
+              subtitle={`Goal ${num(report.targets.protein)} g · hit on ${count(report.proteinGoalHitDays, 'day')}`}
               icon={Beef}
               table={{
                 columns: [
@@ -139,12 +139,12 @@ function Highlights({ report }) {
       Icon: Flame,
       value: report.streak.current,
       unit: report.streak.current === 1 ? 'day' : 'days',
-      note: `Best: ${report.streak.best} days`,
+      note: `Best: ${count(report.streak.best, 'day')}`,
       glow: report.streak.current > 0,
     },
     { label: 'Avg calories', Icon: Target, value: report.averages.calories, unit: 'kcal', note: `Goal ${num(report.targets.calories)} · hit ${report.calorieGoalHitDays}×` },
     { label: 'Avg protein', Icon: Beef, value: report.averages.protein, unit: 'g', note: `Goal ${num(report.targets.protein)} g · hit ${report.proteinGoalHitDays}×` },
-    { label: 'Workouts', Icon: Dumbbell, value: report.workoutCount, unit: report.workoutCount === 1 ? 'session' : 'sessions', note: `${report.daysLogged} days with food logged` },
+    { label: 'Workouts', Icon: Dumbbell, value: report.workoutCount, unit: report.workoutCount === 1 ? 'session' : 'sessions', note: `${count(report.daysLogged, 'day')} with food logged` },
   ]
   return (
     <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
