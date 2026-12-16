@@ -18,7 +18,7 @@ import { AddWorkoutSheet } from '../features/workouts/AddWorkoutSheet'
 import { BODY_PARTS, EXPENSE_CATEGORIES, MACROS, MEAL_TYPES, STATUS, byId } from '../lib/constants'
 import { formatDate, greeting, relativeDay, todayISO } from '../lib/dates'
 import { useMediaQuery } from '../lib/hooks'
-import { num, rupees, rupeesExact } from '../lib/format'
+import { count, num, rupees, rupeesExact } from '../lib/format'
 import { useSelectedDate } from '../lib/selected-date'
 import { useSummary } from '../lib/queries'
 
@@ -280,7 +280,7 @@ function WorkoutToday({ summary }) {
       <Card>
         <CardHeader
           title="Workout"
-          subtitle={summary.workouts.length ? `${exercises.length} exercises${minutes ? ` · ${minutes} min` : ''}` : 'Not logged yet'}
+          subtitle={summary.workouts.length ? `${count(exercises.length, 'exercise')}${minutes ? ` · ${minutes} min` : ''}` : 'Not logged yet'}
           action={
             <Link to="/workout" className="inline-flex items-center gap-1 text-sm text-lime hover:underline">
               Open <ArrowRight className="size-4" aria-hidden />

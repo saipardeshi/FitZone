@@ -18,7 +18,7 @@ import { describeFood } from '../features/meals/FoodSearch'
 import { MealList } from '../features/meals/MealList'
 import { api } from '../lib/api'
 import { MACROS } from '../lib/constants'
-import { num } from '../lib/format'
+import { count, num } from '../lib/format'
 import { useCustomFoods, useSaveMutation, useSummary } from '../lib/queries'
 import { useSelectedDate } from '../lib/selected-date'
 
@@ -98,7 +98,7 @@ function DailyTotals({ summary, dimmed }) {
   const macros = ['protein', 'carbs', 'fats']
   return (
     <Card className={clsx('transition-opacity', dimmed && 'opacity-60')}>
-      <CardHeader title="Daily totals" subtitle={`${summary.meals.length} meals logged`} />
+      <CardHeader title="Daily totals" subtitle={`${count(summary.meals.length, 'meal')} logged`} />
       <div className="flex items-center gap-5">
         <ProgressRing value={totals.calories} max={targets.calories} size={128} stroke={10} label="Calories vs target">
           <div>

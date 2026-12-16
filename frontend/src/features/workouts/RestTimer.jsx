@@ -49,6 +49,7 @@ export function RestTimer() {
   const [remaining, setRemaining] = useState(90_000) // ms while paused or idle
   const [now, setNow] = useState(0)
   const [finished, setFinished] = useState(false)
+  const [paused, setPaused] = useState(false) // stopped mid-countdown (shows "Paused" / "Resume")
 
   const running = endAt !== null
   const left = running ? Math.max(0, endAt - now) : remaining
@@ -77,17 +78,20 @@ export function RestTimer() {
     const t = Date.now()
     const ms = remaining > 0 ? remaining : duration * 1000
     setFinished(false)
+    setPaused(false)
     setNow(t)
     setEndAt(t + ms)
   }
   const pause = () => {
     setRemaining(Math.max(0, endAt - Date.now()))
     setEndAt(null)
+    setPaused(true)
   }
   const reset = (seconds = duration) => {
     setEndAt(null)
     setRemaining(seconds * 1000)
     setFinished(false)
+    setPaused(false)
   }
   const choose = (seconds) => {
     setDuration(seconds)
@@ -105,7 +109,7 @@ export function RestTimer() {
               <p className="text-4xl font-semibold tracking-tight tabular-nums" aria-live="off">
                 {clock(left)}
               </p>
-              <p className="mt-1 text-xs text-ink-2">{finished ? 'Go!' : running ? 'Resting' : 'Ready'}</p>
+              <p className="mt-1 text-xs text-ink-2">{finished ? 'Go!' : running ? 'Resting' : paused ? 'Paused' : 'Ready'}</p>
             </div>
           </ProgressRing>
         </motion.div>
@@ -118,7 +122,7 @@ export function RestTimer() {
             </Button>
           ) : (
             <Button size="lg" icon={Play} onClick={start} className="w-32">
-              {remaining > 0 && remaining < duration * 1000 ? 'Resume' : 'Start'}
+              {paused ? 'Resume' : 'Start'}
             </Button>
           )}
           <IconButton label="Add 15 seconds" icon={Plus} variant="secondary" onClick={addTime} />

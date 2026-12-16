@@ -23,6 +23,9 @@ export const num = (v, digits = 0) => toNumber(v).toLocaleString('en-IN', { maxi
 export const kcal = (v) => `${num(v)} kcal`
 export const grams = (v) => `${num(v)} g`
 
+/** "1 entry", "3 entries", "1 day", "5 days" */
+export const count = (n, one, many = `${one}s`) => `${num(n)} ${toNumber(n) === 1 ? one : many}`
+
 /** Clamp 0..1 */
 export const clamp01 = (v) => Math.min(1, Math.max(0, toNumber(v)))
 
