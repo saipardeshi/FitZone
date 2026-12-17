@@ -2,9 +2,13 @@ package com.fitzone.food;
 
 import java.io.InputStream;
 import java.time.Clock;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,11 +19,13 @@ import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 
 /**
- * Loads the built-in Indian food database (resources/seed/foods.json) on startup
+ * Keeps the built-in food database in step with resources/seed/foods.json on startup
  * (triggered by {@link com.fitzone.config.DatabaseInitializer}).
  *
- * <p>Only foods whose name is not in the database yet are inserted, so adding entries
- * to the JSON file later adds them without touching anything the user changed.
+ * <p>The file is the source of truth for built-in foods: new entries are added, changed ones are
+ * updated (keeping their id), and built-in foods no longer in the file are removed. Custom foods
+ * the user saved are never touched. Saved meals keep their own nutrition numbers, so removing a
+ * food from the list does not change past meals.
  */
 @Component
 public class FoodSeeder {
@@ -37,22 +43,62 @@ public class FoodSeeder {
         this.clock = clock;
     }
 
+    /** What to write so the built-in foods in the database match the seed file. */
+    record SyncPlan(List<FoodItem> toSave, List<FoodItem> toDelete) {}
+
     /** Called by DatabaseInitializer once MongoDB is reachable. */
     public void seed() throws java.io.IOException {
         List<FoodItem> seeds = readSeedFile(mapper);
-        Set<String> existing = repo.findAll().stream()
-            .filter(f -> !f.userCreated())
-            .map(f -> FoodService.normalize(f.name()))
-            .collect(Collectors.toSet());
-        List<FoodItem> missing = seeds.stream()
-            .filter(f -> !existing.contains(FoodService.normalize(f.name())))
-            .map(f -> new FoodItem(null, f.name(), f.aliases(), f.basis(), f.servingGrams(), f.servingLabel(),
-                f.calories(), f.protein(), f.carbs(), f.fats(), f.category(), false, clock.instant()))
-            .toList();
-        if (!missing.isEmpty()) {
-            repo.saveAll(missing);
+        SyncPlan plan = plan(seeds, repo.findAll(), clock.instant());
+        if (!plan.toDelete().isEmpty()) {
+            repo.deleteAll(plan.toDelete());
         }
-        log.info("Food database ready: {} built-in foods ({} added now)", seeds.size(), missing.size());
+        if (!plan.toSave().isEmpty()) {
+            repo.saveAll(plan.toSave());
+        }
+        log.info("Food database ready: {} built-in foods ({} added or updated, {} removed)",
+            seeds.size(), plan.toSave().size(), plan.toDelete().size());
+    }
+
+    /**
+     * Compares the seed file with what is stored. Built-in foods are matched by name
+     * (case and spacing ignored); custom foods are left out of the comparison entirely.
+     */
+    static SyncPlan plan(List<FoodItem> seeds, List<FoodItem> stored, Instant now) {
+        Map<String, FoodItem> builtIns = new HashMap<>();
+        List<FoodItem> toDelete = new ArrayList<>();
+        for (FoodItem food : stored) {
+            if (food.userCreated()) {
+                continue;
+            }
+            if (builtIns.putIfAbsent(FoodService.normalize(food.name()), food) != null) {
+                toDelete.add(food); // a second built-in with the same name
+            }
+        }
+
+        List<FoodItem> toSave = new ArrayList<>();
+        Set<String> seedNames = new HashSet<>();
+        for (FoodItem seed : seeds) {
+            String key = FoodService.normalize(seed.name());
+            seedNames.add(key);
+            FoodItem current = builtIns.get(key);
+            FoodItem wanted = new FoodItem(
+                current == null ? null : current.id(),
+                seed.name(), seed.aliases() == null ? List.of() : seed.aliases(), seed.basis(),
+                seed.servingGrams(), seed.servingLabel(),
+                seed.calories(), seed.protein(), seed.carbs(), seed.fats(), seed.category(),
+                false, current == null ? now : current.createdAt());
+            if (!wanted.equals(current)) {
+                toSave.add(wanted);
+            }
+        }
+
+        builtIns.forEach((key, food) -> {
+            if (!seedNames.contains(key)) {
+                toDelete.add(food);
+            }
+        });
+        return new SyncPlan(toSave, toDelete);
     }
 
     static List<FoodItem> readSeedFile(ObjectMapper mapper) throws java.io.IOException {

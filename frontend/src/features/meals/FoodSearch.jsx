@@ -6,11 +6,13 @@ import { num } from '../../lib/format'
 import { useDebouncedValue } from '../../lib/hooks'
 import { useFoodSearch } from '../../lib/queries'
 
-/** "112 kcal per roti (40 g)" or "130 kcal per 100 g". */
+/** "135 kcal per 1 wada (50 g)", "228 kcal per 1 plate (2 idli + …) · 230 g" or "158 kcal per 100 g". */
 export function describeFood(food) {
   if (food.basis === 'PER_PIECE') {
-    const grams = food.servingGrams ? ` (${num(food.servingGrams)} g)` : ''
-    return `${num(food.calories)} kcal per ${food.servingLabel || 'piece'}${grams}`
+    const label = food.servingLabel || 'piece'
+    // Most labels already say the weight ("1 dosa (80 g)"); add it only when they don't.
+    const grams = food.servingGrams && !/\d\s*g\b/.test(label) ? ` · ${num(food.servingGrams)} g` : ''
+    return `${num(food.calories)} kcal per ${label}${grams}`
   }
   const serving = food.servingLabel ? ` · serving ${food.servingLabel}` : ''
   return `${num(food.calories)} kcal per 100 g${serving}`
@@ -44,7 +46,7 @@ export function FoodSearch({ onPick, onCreateCustom }) {
               if (foods[0]) pick(foods[0])
             }
           }}
-          placeholder="Search foods: roti, paneer, dal, eggs…"
+          placeholder="Search: poha, idli, dosa, eggs…"
           aria-label="Search foods"
           className="pr-9 pl-9"
         />
