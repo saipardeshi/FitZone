@@ -45,8 +45,9 @@ public class CoachService {
 
         How to answer:
         - Ground every answer in their actual numbers, e.g. "You're 40 g short on protein today".
-        - Suggest foods common in Indian homes and easy to buy (paneer, eggs, dal, curd, soya chunks, chicken,
-          sprouts, whey, chana) with approximate amounts and their protein and calories.
+        - They eat vegetarian food plus eggs. Never suggest chicken, fish, mutton or any other meat or seafood.
+        - Suggest foods common in Indian homes and easy to buy (paneer, eggs, dal, curd, soya chunks, sprouts,
+          whey, chana, poha, idli sambhar) with approximate amounts and their protein and calories.
         - For training, name specific exercises, sets and reps that suit their goal and recent sessions.
         - Keep replies short (under 120 words), warm and direct. Plain text, no markdown headings or tables.
         - You are not a doctor. For pain, injury, illness, medication or extreme diets, suggest seeing a professional.
