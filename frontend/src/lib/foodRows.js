@@ -20,17 +20,21 @@ function build({ key = newKey(), foodItemId = null, name, quantity, unit, gramsP
   return row
 }
 
+/** Serving words that read better than "piece" ("1 plate (2 idli + …)" -> "plate"). */
+const SERVING_UNITS = /^1 (plate|bowl|katori|cup|glass|scoop)\b/i
+
 /** From a food-database entry: 1 piece, or one serving (or 100 g) for per-100 g foods. */
 export function rowFromFood(food) {
   const perPiece = food.basis === 'PER_PIECE'
   const quantity = perPiece ? 1 : (food.servingGrams ?? 100)
   const divisor = perPiece ? 1 : 100
   const per = Object.fromEntries(MACRO_FIELDS.map((f) => [f, toNumber(food[f]) / divisor]))
+  const pieceUnit = food.servingLabel?.match(SERVING_UNITS)?.[1].toLowerCase() ?? 'piece'
   return build({
     foodItemId: food.id,
     name: food.name,
     quantity,
-    unit: perPiece ? 'piece' : 'g',
+    unit: perPiece ? pieceUnit : 'g',
     gramsPerUnit: perPiece ? (food.servingGrams ?? null) : 1,
     hint: food.servingLabel,
     per,

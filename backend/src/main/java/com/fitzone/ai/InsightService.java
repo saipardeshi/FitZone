@@ -30,6 +30,7 @@ public class InsightService {
         - wins: specific things done well, with numbers ("Hit protein on 5 of 7 days").
         - mistakes: specific misses, with numbers ("Calories 600 over target on Saturday", "No leg day this week").
         - nextWeekTips: 3 to 5 concrete actions for next week; use Indian foods and realistic habits.
+          They eat vegetarian food plus eggs: never suggest chicken, fish, mutton or any other meat or seafood.
         - score: 0-100 for consistency (days logged, calorie and protein adherence, training frequency).
         - If there is little data, say so kindly and focus the tips on logging every day.
         """;

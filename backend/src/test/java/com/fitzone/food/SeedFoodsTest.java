@@ -24,11 +24,31 @@ class SeedFoodsTest {
     }
 
     @Test
-    void hasTheCommonIndianStaples() {
-        assertThat(foods).hasSizeGreaterThan(60);
-        assertThat(foods).extracting(FoodItem::name)
-            .contains("Roti", "White Rice (cooked)", "Toor Dal (cooked)", "Paneer", "Boiled Egg",
-                "Chicken Breast (cooked)", "Banana", "Whey Protein");
+    void hasExactlyTheChosenFoods() {
+        assertThat(foods).extracting(FoodItem::name).containsExactlyInAnyOrder(
+            "Poha", "Idli Sambhar", "Upma", "Shevai Upma", "Pav Bhaji", "Puri Bhaji",
+            "Overnight Soaked Rice", "Medu Wada", "Plain Dosa", "Murmure Sushila", "Paneer",
+            "Boiled Egg", "Egg White", "Omelette (2 eggs)", "Egg Bhurji");
+    }
+
+    @Test
+    void hasNoMeatOrFish() {
+        // Vegetarian plus eggs only.
+        foods.forEach(f -> assertThat(String.join(" ", f.name(), String.join(" ", f.aliases())).toLowerCase())
+            .as(f.name())
+            .doesNotContain("chicken", "mutton", "fish", "meat", "prawn", "keema", "biryani"));
+    }
+
+    @Test
+    void paneerDefaultsTo200Grams() {
+        FoodItem paneer = foods.stream().filter(f -> f.name().equals("Paneer")).findFirst().orElseThrow();
+        assertThat(paneer.basis()).isEqualTo(FoodItem.Basis.PER_100G);
+        assertThat(paneer.servingGrams()).isEqualTo(200.0);
+    }
+
+    @Test
+    void servingLabelsFitTheField() {
+        foods.forEach(f -> assertThat(f.servingLabel()).as(f.name()).hasSizeLessThanOrEqualTo(60));
     }
 
     @Test

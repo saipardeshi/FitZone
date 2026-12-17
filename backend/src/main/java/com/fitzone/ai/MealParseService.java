@@ -40,7 +40,7 @@ public class MealParseService {
         - One item per distinct food. Keep the user's quantities ("2 roti" -> quantity 2, unit piece).
         - If a quantity is missing, assume one typical Indian home serving and say so in notes.
         - Indian portions: 1 bowl or katori of dal, sabzi or curry is about 150 g; 1 bowl of cooked rice about 150 g;
-          1 plate of poha, upma or biryani about 150-250 g; 1 glass is about 250 ml.
+          1 plate of poha, upma or sushila about 150-250 g; 1 glass is about 250 ml.
         - When a food matches the database below, put its exact database name in databaseMatch and use its values
           (per 100 g or per piece as listed) to calculate nutrition. Otherwise set databaseMatch to "" and estimate
           from typical home-style preparation.

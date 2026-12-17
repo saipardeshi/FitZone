@@ -76,7 +76,10 @@ cd backend
 mvn spring-boot:run
 ```
 
-Look for `Started FitZoneApplication` and `Food database ready: 77 built-in foods`.
+Look for `Started FitZoneApplication` and `Food database ready: 15 built-in foods`.
+The built-in foods come from `backend/src/main/resources/seed/foods.json`: edit that file to change the list.
+On the next start, foods you added there appear, changed ones are updated and removed ones disappear
+(your custom foods and saved meals are not touched).
 The API runs on http://localhost:8080.
 
 ### 2.4 Run the tests
