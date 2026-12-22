@@ -72,4 +72,17 @@ class MealGroundingTest {
         assertThat(items.get(0).warning()).isNull();
         assertThat(items.get(1).warning()).contains("don't match");
     }
+
+    @Test
+    void blankDatabaseMatchDoesNotMatchEmptyKeyInIndex() {
+        Map<String, FoodItem> indexWithBlankKey = Map.of("", ROTI, "roti", ROTI);
+        ParsedMealItem item = MealGrounding.ground(
+            List.of(food("Masala Oats", "", 1, "bowl", 200, 250, 8, 40, 6)),
+            indexWithBlankKey).getFirst();
+
+        assertThat(item.source()).isEqualTo(ItemSource.AI_ESTIMATE);
+        assertThat(item.foodItemId()).isNull();
+        assertThat(item.name()).isEqualTo("Masala Oats");
+        assertThat(item.calories()).isEqualTo(250);
+    }
 }

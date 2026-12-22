@@ -29,7 +29,7 @@ import jakarta.validation.constraints.Size;
 public record FoodItem(
     @Id String id,
     @NotBlank @Size(max = 80) @Indexed String name,
-    List<@Size(max = 40) String> aliases,
+    List<@NotBlank @Size(max = 40) String> aliases,
     @NotNull Basis basis,
     @Positive @DecimalMax("2000") Double servingGrams,
     @Size(max = 60) String servingLabel,
