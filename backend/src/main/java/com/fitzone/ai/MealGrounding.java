@@ -61,8 +61,15 @@ public final class MealGrounding {
     }
 
     static FoodItem findMatch(ParsedFood p, Map<String, FoodItem> index) {
-        FoodItem byMatch = index.get(FoodService.normalize(p.databaseMatch()));
-        return byMatch != null ? byMatch : index.get(FoodService.normalize(p.name()));
+        String matchKey = FoodService.normalize(p.databaseMatch());
+        if (!matchKey.isEmpty()) {
+            FoodItem byMatch = index.get(matchKey);
+            if (byMatch != null) {
+                return byMatch;
+            }
+        }
+        String nameKey = FoodService.normalize(p.name());
+        return nameKey.isEmpty() ? null : index.get(nameKey);
     }
 
     /**

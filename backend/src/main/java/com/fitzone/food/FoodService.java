@@ -70,10 +70,18 @@ public class FoodService {
     /** Lower-cased name and alias -> food, for matching names the AI returns. */
     public Map<String, FoodItem> nameIndex() {
         Map<String, FoodItem> index = new HashMap<>();
-        for (FoodItem f : repo.findAll()) {
-            index.putIfAbsent(normalize(f.name()), f);
+        for (FoodItem f : repo.findAllByOrderByNameAsc()) {
+            String nameKey = normalize(f.name());
+            if (!nameKey.isEmpty()) {
+                index.putIfAbsent(nameKey, f);
+            }
             if (f.aliases() != null) {
-                f.aliases().forEach(a -> index.putIfAbsent(normalize(a), f));
+                f.aliases().forEach(a -> {
+                    String aliasKey = normalize(a);
+                    if (!aliasKey.isEmpty()) {
+                        index.putIfAbsent(aliasKey, f);
+                    }
+                });
             }
         }
         return index;
