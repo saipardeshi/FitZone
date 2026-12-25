@@ -41,38 +41,38 @@ export const BODY_PARTS = [
   { id: 'REST', label: 'Rest', icon: Bed },
 ]
 
-/** Fixed category -> colour mapping (colour follows the category, never its rank). */
+/** Fixed category -> colour mapping (monochrome black & white). */
 export const EXPENSE_CATEGORIES = [
-  { id: 'GYM_FEES', label: 'Gym fees', color: '#338ced', icon: Dumbbell },
-  { id: 'SUPPLEMENTS', label: 'Supplements', color: '#e76624', icon: Pill },
-  { id: 'PROTEIN_POWDER', label: 'Protein powder', color: '#00a888', icon: Package },
-  { id: 'FOOD_DIET', label: 'Food / diet', color: '#d28e05', icon: Salad },
-  { id: 'GYM_GEAR', label: 'Gym gear', color: '#e24d8b', icon: Shirt },
-  { id: 'OTHER', label: 'Other', color: '#9887ef', icon: Receipt },
+  { id: 'GYM_FEES', label: 'Gym fees', color: '#ffffff', icon: Dumbbell },
+  { id: 'SUPPLEMENTS', label: 'Supplements', color: '#d4d4d4', icon: Pill },
+  { id: 'PROTEIN_POWDER', label: 'Protein powder', color: '#a3a3a3', icon: Package },
+  { id: 'FOOD_DIET', label: 'Food / diet', color: '#8a8a8a', icon: Salad },
+  { id: 'GYM_GEAR', label: 'Gym gear', color: '#6b6b6b', icon: Shirt },
+  { id: 'OTHER', label: 'Other', color: '#525252', icon: Receipt },
 ]
 
 export const MACROS = {
-  protein: { label: 'Protein', color: '#e76624' },
-  carbs: { label: 'Carbs', color: '#338ced' },
-  fats: { label: 'Fats', color: '#00a888' },
+  protein: { label: 'Protein', color: '#ffffff' },
+  carbs: { label: 'Carbs', color: '#b3b3b3' },
+  fats: { label: 'Fats', color: '#737373' },
 }
 
-/** Chart chrome for the dark theme: recessive grid and axes, text in the ink colours. */
+/** Chart chrome for the black & white theme: recessive grid and axes, text in the ink colours. */
 export const CHART = {
-  lime: '#c6ff3d',
-  surface: '#121218',
-  grid: '#2a2a31',
-  axis: '#45454d',
-  ink1: '#f2f2f5',
-  ink2: '#a3a3ad',
-  tick: { fill: '#a3a3ad', fontSize: 12 },
+  lime: '#ffffff',
+  surface: '#0a0a0a',
+  grid: '#262626',
+  axis: '#404040',
+  ink1: '#ffffff',
+  ink2: '#b3b3b3',
+  tick: { fill: '#b3b3b3', fontSize: 12 },
 }
 
 export const STATUS = {
-  good: '#0aac23',
-  warning: '#fbb315',
-  serious: '#f18a59',
-  critical: '#dc3c3d',
+  good: '#ffffff',
+  warning: '#d4d4d4',
+  serious: '#a3a3a3',
+  critical: '#8a8a8a',
 }
 
 export const GENDERS = [

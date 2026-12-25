@@ -182,8 +182,8 @@ function Hero({ summary, onLogWorkout }) {
 }
 
 const QUICK_ADD = [
-  { id: 'meal', label: 'Meal', icon: Utensils, tone: 'bg-lime text-bg shadow-[0_10px_28px_-10px_rgb(198_255_61/0.6)] active:bg-lime-deep' },
-  { id: 'workout', label: 'Workout', icon: Dumbbell, tone: 'bg-orange text-bg shadow-[0_10px_28px_-10px_rgb(255_122_26/0.6)]' },
+  { id: 'meal', label: 'Meal', icon: Utensils, tone: 'bg-lime text-bg shadow-[0_10px_28px_-10px_rgb(255_255_255/0.35)] active:bg-lime-deep' },
+  { id: 'workout', label: 'Workout', icon: Dumbbell, tone: 'bg-orange text-bg shadow-[0_10px_28px_-10px_rgb(255_255_255/0.25)]' },
   { id: 'expense', label: 'Expense', icon: Wallet, tone: 'glass text-ink-1' },
 ]
 
@@ -227,7 +227,7 @@ function Tiles({ summary }) {
         label="Gym spend"
         value={summary.expenseTotal}
         format={rupees}
-        color="#ff7a1a"
+        color="#d4d4d4"
         icon={IndianRupee}
         className="col-span-2 lg:col-span-1"
         footer={<p className="mt-3 text-xs text-ink-2">This month: {rupees(summary.monthExpenseTotal)}</p>}

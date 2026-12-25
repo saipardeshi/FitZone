@@ -7,7 +7,7 @@ import { ProgressBar } from './Progress'
  * Key number card: label with an identity dot, big animated value, and an optional meter vs target.
  * Values use the UI sans (Inter) with proportional figures.
  */
-export function StatTile({ label, value, unit, target, color = '#c6ff3d', icon: Icon, format, footer, className }) {
+export function StatTile({ label, value, unit, target, color = '#ffffff', icon: Icon, format, footer, className }) {
   return (
     <Card as="div" interactive className={className}>
       <div className="flex items-center justify-between gap-2 text-sm text-ink-2">

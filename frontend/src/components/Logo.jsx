@@ -11,17 +11,17 @@ export function Logo({ withText = true, size = 34, className }) {
       <svg width={size} height={size} viewBox="0 0 512 512" aria-hidden>
         <defs>
           <linearGradient id={bg} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#1c1c26" />
-            <stop offset="1" stopColor="#0a0a0f" />
+            <stop offset="0" stopColor="#1a1a1a" />
+            <stop offset="1" stopColor="#000000" />
           </linearGradient>
           <linearGradient id={bolt} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#e4ff8f" />
-            <stop offset="1" stopColor="#c6ff3d" />
+            <stop offset="0" stopColor="#ffffff" />
+            <stop offset="1" stopColor="#d4d4d4" />
           </linearGradient>
         </defs>
         <rect width="512" height="512" rx="120" fill={`url(#${bg})`} />
         <rect x="6" y="6" width="500" height="500" rx="114" fill="none" stroke="#fff" strokeOpacity="0.12" strokeWidth="6" />
-        <g fill="#ff7a1a">
+        <g fill="#a3a3a3">
           <rect x="92" y="196" width="40" height="120" rx="14" />
           <rect x="380" y="196" width="40" height="120" rx="14" />
           <rect x="132" y="220" width="28" height="72" rx="10" />

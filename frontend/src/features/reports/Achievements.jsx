@@ -36,7 +36,7 @@ export function AchievementsGrid({ achievements = [] }) {
               transition={{ delay: i * 0.04 }}
               className={clsx(
                 'relative rounded-2xl border p-3',
-                a.unlocked ? 'border-lime/40 bg-lime/[0.07] shadow-[0_0_24px_-10px_rgb(198_255_61/0.6)]' : 'border-line bg-white/[0.02]',
+                a.unlocked ? 'border-lime/40 bg-lime/[0.07] shadow-[0_0_24px_-10px_rgb(255_255_255/0.35)]' : 'border-line bg-white/[0.02]',
               )}
             >
               {/* Phones: icon above the title, so a title like "Calorie Commander" gets the full card width

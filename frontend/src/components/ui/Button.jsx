@@ -4,8 +4,8 @@ import { motion } from 'motion/react'
 
 const VARIANTS = {
   primary:
-    'bg-lime text-bg font-semibold shadow-[0_10px_28px_-10px_rgb(198_255_61/0.6)] hover:bg-[#d3ff63] active:bg-lime-deep',
-  orange: 'bg-orange text-bg font-semibold shadow-[0_10px_28px_-10px_rgb(255_122_26/0.6)] hover:bg-[#ff8d3a]',
+    'bg-lime text-bg font-semibold shadow-[0_10px_28px_-10px_rgb(255_255_255/0.35)] hover:bg-[#e5e5e5] active:bg-lime-deep',
+  orange: 'bg-orange text-bg font-semibold shadow-[0_10px_28px_-10px_rgb(255_255_255/0.25)] hover:bg-[#ffffff]',
   secondary: 'glass text-ink-1 hover:border-line-strong hover:bg-white/[0.06]',
   ghost: 'text-ink-2 hover:text-ink-1 hover:bg-white/[0.06]',
   danger: 'border border-critical/40 bg-critical/15 text-ink-1 hover:bg-critical/25',

@@ -7,7 +7,7 @@ import { MACRO_FIELDS, rowError, setMacro, setQuantity } from '../../lib/foodRow
 import { num } from '../../lib/format'
 
 const FIELD_LABELS = {
-  calories: { label: 'kcal', color: '#c6ff3d' },
+  calories: { label: 'kcal', color: '#ffffff' },
   protein: { label: 'Protein g', color: MACROS.protein.color },
   carbs: { label: 'Carbs g', color: MACROS.carbs.color },
   fats: { label: 'Fats g', color: MACROS.fats.color },
@@ -115,12 +115,12 @@ function RowNotes({ row, error }) {
       {hasBadges && (
         <div className="flex flex-wrap items-center gap-1.5">
           {row.source === 'DATABASE' && (
-            <StatusBadge icon={Database} color="#c6ff3d">
+            <StatusBadge icon={Database} color="#ffffff">
               Food database
             </StatusBadge>
           )}
           {row.source === 'AI_ESTIMATE' && (
-            <StatusBadge icon={Sparkles} color="#c6ff3d">
+            <StatusBadge icon={Sparkles} color="#ffffff">
               AI estimate
             </StatusBadge>
           )}
@@ -146,7 +146,7 @@ function RowNotes({ row, error }) {
 /** Totals strip under the rows. */
 export function RowsTotal({ total }) {
   const items = [
-    { label: 'kcal', value: total.calories, color: '#c6ff3d', digits: 0 },
+    { label: 'kcal', value: total.calories, color: '#ffffff', digits: 0 },
     { label: 'Protein', value: total.protein, color: MACROS.protein.color, digits: 1, unit: 'g' },
     { label: 'Carbs', value: total.carbs, color: MACROS.carbs.color, digits: 1, unit: 'g' },
     { label: 'Fats', value: total.fats, color: MACROS.fats.color, digits: 1, unit: 'g' },

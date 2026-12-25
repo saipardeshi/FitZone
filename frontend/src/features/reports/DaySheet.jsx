@@ -50,7 +50,7 @@ function DayDetails({ date }) {
     <div className="space-y-6 pb-6">
       <dl className="grid grid-cols-4 gap-2 rounded-2xl border border-line bg-black/20 p-3">
         {[
-          ['kcal', t.calories, '#c6ff3d', 0],
+          ['kcal', t.calories, '#ffffff', 0],
           ['Protein', t.protein, MACROS.protein.color, 1],
           ['Carbs', t.carbs, MACROS.carbs.color, 1],
           ['Fats', t.fats, MACROS.fats.color, 1],

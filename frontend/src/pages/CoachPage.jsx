@@ -86,7 +86,7 @@ export default function CoachPage() {
           <Card className="mb-5 overflow-hidden text-center">
             <div className="pointer-events-none absolute inset-x-0 -top-24 mx-auto size-64 rounded-full bg-lime/15 blur-3xl" aria-hidden />
             <motion.div
-              className="relative mx-auto mb-4 grid grid-cols-1 size-16 place-items-center rounded-2xl bg-lime text-bg shadow-[0_0_40px_-6px_rgb(198_255_61/0.7)]"
+              className="relative mx-auto mb-4 grid grid-cols-1 size-16 place-items-center rounded-2xl bg-lime text-bg shadow-[0_0_40px_-6px_rgb(255_255_255/0.35)]"
               animate={{ y: [0, -6, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
             >

@@ -29,7 +29,7 @@ export function ChipGroup({ options, value, onChange, multiple = false, label, c
               'inline-flex items-center gap-1.5 rounded-full border transition-colors',
               size === 'sm' ? 'px-2.5 py-1 text-xs' : 'px-3.5 py-1.5 text-sm',
               active
-                ? 'border-lime/60 bg-lime/[0.14] text-ink-1 shadow-[0_0_18px_-6px_rgb(198_255_61/0.6)]'
+                ? 'border-lime/60 bg-lime/[0.14] text-ink-1 shadow-[0_0_18px_-6px_rgb(255_255_255/0.35)]'
                 : 'border-line bg-white/[0.03] text-ink-2 hover:border-line-strong hover:text-ink-1',
             )}
           >

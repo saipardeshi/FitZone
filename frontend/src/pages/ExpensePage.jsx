@@ -150,7 +150,7 @@ function BudgetLine({ spent, budget }) {
         : { icon: CircleCheck, color: STATUS.good, text: `${rupees(budget - spent)} left of ${rupees(budget)}` }
   return (
     <div className="mt-3 space-y-2">
-      <ProgressBar value={spent} max={budget} color={ratio > 1 ? STATUS.critical : ratio >= 0.8 ? STATUS.warning : '#c6ff3d'} label="Spent vs monthly budget" />
+      <ProgressBar value={spent} max={budget} color={ratio > 1 ? STATUS.critical : ratio >= 0.8 ? STATUS.warning : '#ffffff'} label="Spent vs monthly budget" />
       <StatusBadge icon={status.icon} color={status.color}>
         {status.text}
       </StatusBadge>
