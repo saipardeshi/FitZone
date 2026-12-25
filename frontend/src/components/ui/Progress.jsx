@@ -9,7 +9,7 @@ const EASE = [0.16, 1, 0.3, 1]
  * Circular meter with a soft glow, e.g. calories eaten vs target.
  * Fills to 100% at most; the centre content (children) says what the number is.
  */
-export function ProgressRing({ value, max, size = 168, stroke = 12, color = '#c6ff3d', label, children, className }) {
+export function ProgressRing({ value, max, size = 168, stroke = 12, color = '#ffffff', label, children, className }) {
   const gradientId = `ring-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   const fraction = toNumber(max) > 0 ? clamp01(toNumber(value) / toNumber(max)) : 0
   const radius = (size - stroke) / 2
@@ -62,7 +62,7 @@ export function ProgressRing({ value, max, size = 168, stroke = 12, color = '#c6
 }
 
 /** Thin horizontal meter. */
-export function ProgressBar({ value, max, color = '#c6ff3d', height = 6, label, className }) {
+export function ProgressBar({ value, max, color = '#ffffff', height = 6, label, className }) {
   const fraction = toNumber(max) > 0 ? clamp01(toNumber(value) / toNumber(max)) : 0
   return (
     <div

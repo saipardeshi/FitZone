@@ -27,7 +27,7 @@ const LIMITS = {
 }
 
 const OVERRIDE_FIELDS = [
-  { key: 'calories', label: 'Calories', unit: 'kcal', color: '#c6ff3d' },
+  { key: 'calories', label: 'Calories', unit: 'kcal', color: '#ffffff' },
   { key: 'protein', label: 'Protein', unit: 'g', color: MACROS.protein.color },
   { key: 'carbs', label: 'Carbs', unit: 'g', color: MACROS.carbs.color },
   { key: 'fats', label: 'Fats', unit: 'g', color: MACROS.fats.color },
@@ -170,7 +170,7 @@ function ProfileForm({ view }) {
                 onClick={() => set('goal')(g.id)}
                 className={clsx(
                   'rounded-2xl border p-3 text-left transition-colors',
-                  form.goal === g.id ? 'border-lime/60 bg-lime/[0.1] shadow-[0_0_24px_-10px_rgb(198_255_61/0.7)]' : 'border-line bg-white/[0.02] hover:border-line-strong',
+                  form.goal === g.id ? 'border-lime/60 bg-lime/[0.1] shadow-[0_0_24px_-10px_rgb(255_255_255/0.35)]' : 'border-line bg-white/[0.02] hover:border-line-strong',
                 )}
               >
                 <p className="font-display-tight text-xl">{g.label}</p>
@@ -191,7 +191,7 @@ function ProfileForm({ view }) {
                   type="checkbox"
                   checked={useOverride}
                   onChange={(e) => setUseOverride(e.target.checked)}
-                  className="size-4 accent-[#c6ff3d]"
+                  className="size-4 accent-[#ffffff]"
                 />
                 Set my own
               </label>

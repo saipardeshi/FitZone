@@ -32,12 +32,12 @@ export function DumbbellLoader({ label = 'Loading', fullScreen = false }) {
           >
             <defs>
               <linearGradient id={plateId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#3a3a46" />
-                <stop offset="1" stopColor="#15151c" />
+                <stop offset="0" stopColor="#404040" />
+                <stop offset="1" stopColor="#141414" />
               </linearGradient>
               <linearGradient id={barId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#e4ff8f" />
-                <stop offset="1" stopColor="#9fd41a" />
+                <stop offset="0" stopColor="#ffffff" />
+                <stop offset="1" stopColor="#d4d4d4" />
               </linearGradient>
             </defs>
             <rect x="30" y="32" width="72" height="8" rx="4" fill={`url(#${barId})`} />

@@ -112,7 +112,7 @@ export function WeeklyInsightCard() {
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <InsightList title="Wins" items={data.wins} icon={CircleCheck} color={STATUS.good} />
             <InsightList title="Misses" items={data.mistakes} icon={TriangleAlert} color={STATUS.warning} />
-            <InsightList title="Next week" items={data.nextWeekTips} icon={ArrowRight} color="#c6ff3d" />
+            <InsightList title="Next week" items={data.nextWeekTips} icon={ArrowRight} color="#ffffff" />
           </div>
           <p className="text-xs text-ink-3">
             Week ending {formatDate(insight.data.date)} · made {formatTime(insight.data.generatedAt)}

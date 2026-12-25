@@ -73,7 +73,7 @@ function Figure({ shapes, trained, offsetX, label, ids }) {
       {shapes.map(([part, Element, attrs], i) => {
         const active = part && trained.has(part)
         const fill = active ? `url(#${ids.active})` : part ? 'rgb(255 255 255 / 0.075)' : 'rgb(255 255 255 / 0.04)'
-        const stroke = active ? 'rgb(228 255 143 / 0.9)' : 'rgb(255 255 255 / 0.12)'
+        const stroke = active ? 'rgb(255 255 255 / 0.9)' : 'rgb(255 255 255 / 0.14)'
         return (
           <Element
             key={i}
@@ -106,8 +106,8 @@ export function BodyMap({ trained = [], className }) {
         <svg viewBox="0 0 260 270" className="h-auto w-full" role="img" aria-label={description}>
           <defs>
             <linearGradient id={ids.active} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#e4ff8f" />
-              <stop offset="1" stopColor="#9fd41a" />
+              <stop offset="0" stopColor="#ffffff" />
+              <stop offset="1" stopColor="#d4d4d4" />
             </linearGradient>
             <filter id={ids.glow} x="-50%" y="-50%" width="200%" height="200%">
               <feGaussianBlur stdDeviation="3.2" result="blur" />

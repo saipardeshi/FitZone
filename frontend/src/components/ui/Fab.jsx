@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 
 const TONES = {
-  primary: 'bg-lime text-bg shadow-[0_14px_34px_-10px_rgb(198_255_61/0.75)] active:bg-lime-deep',
-  orange: 'bg-orange text-bg shadow-[0_14px_34px_-10px_rgb(255_122_26/0.75)]',
+  primary: 'bg-lime text-bg shadow-[0_14px_34px_-10px_rgb(255_255_255/0.35)] active:bg-lime-deep',
+  orange: 'bg-orange text-bg shadow-[0_14px_34px_-10px_rgb(255_255_255/0.25)]',
 }
 
 /** True while the user scrolls down (past the top), false when scrolling up or near the top. */

@@ -8,32 +8,32 @@
 
 @theme {
   /* Surfaces */
-  --color-bg: #0a0a0f;
-  --color-surface: #121218;
-  --color-surface-2: #1a1a22;
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-line-strong: rgb(255 255 255 / 0.14);
+  --color-bg: #000000;
+  --color-surface: #0a0a0a;
+  --color-surface-2: #141414;
+  --color-line: rgb(255 255 255 / 0.12);
+  --color-line-strong: rgb(255 255 255 / 0.22);
 
   /* Text inks (never use data colours for text) */
-  --color-ink-1: #f2f2f5;
-  --color-ink-2: #a3a3ad;
-  --color-ink-3: #74747f;
+  --color-ink-1: #ffffff;
+  --color-ink-2: #b3b3b3;
+  --color-ink-3: #737373;
 
-  /* Brand accents */
-  --color-lime: #c6ff3d;
-  --color-lime-deep: #9fd41a;
-  --color-orange: #ff7a1a;
+  /* Brand accents (monochrome black & white) */
+  --color-lime: #ffffff;
+  --color-lime-deep: #d4d4d4;
+  --color-orange: #e5e5e5;
 
-  /* Macro identity colours (validated as a set) */
-  --color-protein: #e76624;
-  --color-carbs: #338ced;
-  --color-fats: #00a888;
+  /* Macro identity colours */
+  --color-protein: #ffffff;
+  --color-carbs: #b3b3b3;
+  --color-fats: #737373;
 
   /* Status colours: always shown with an icon and a label */
-  --color-good: #0aac23;
-  --color-warning: #fbb315;
-  --color-serious: #f18a59;
-  --color-critical: #dc3c3d;
+  --color-good: #ffffff;
+  --color-warning: #d4d4d4;
+  --color-serious: #a3a3a3;
+  --color-critical: #8a8a8a;
 
   /* Type */
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -103,7 +103,7 @@
   }
 
   ::selection {
-    background: rgb(198 255 61 / 0.3);
+    background: rgb(255 255 255 / 0.25);
   }
 
   :focus-visible {
@@ -157,12 +157,12 @@
 
 @utility glow-lime {
   box-shadow:
-    0 0 0 1px rgb(198 255 61 / 0.35),
-    0 0 28px -4px rgb(198 255 61 / 0.45);
+    0 0 0 1px rgb(255 255 255 / 0.4),
+    0 0 28px -4px rgb(255 255 255 / 0.3);
 }
 
 @utility text-glow-lime {
-  text-shadow: 0 0 18px rgb(198 255 61 / 0.45);
+  text-shadow: 0 0 18px rgb(255 255 255 / 0.35);
 }
 
 /* Big condensed display headings. */
@@ -230,9 +230,9 @@
   }
   .field:focus {
     outline: none;
-    border-color: rgb(198 255 61 / 0.6);
+    border-color: rgb(255 255 255 / 0.65);
     background: rgb(255 255 255 / 0.06);
-    box-shadow: 0 0 0 3px rgb(198 255 61 / 0.12);
+    box-shadow: 0 0 0 3px rgb(255 255 255 / 0.14);
   }
   .field[aria-invalid='true'] {
     border-color: var(--color-critical);
@@ -255,9 +255,8 @@
     z-index: 0;
     pointer-events: none;
     background:
-      radial-gradient(60rem 40rem at 10% -10%, rgb(198 255 61 / 0.07), transparent 60%),
-      radial-gradient(50rem 40rem at 110% 110%, rgb(255 122 26 / 0.07), transparent 60%),
-      radial-gradient(40rem 30rem at 80% 10%, rgb(120 120 255 / 0.04), transparent 60%);
+      radial-gradient(60rem 40rem at 10% -10%, rgb(255 255 255 / 0.06), transparent 60%),
+      radial-gradient(50rem 40rem at 110% 110%, rgb(255 255 255 / 0.04), transparent 60%);
   }
 }
 

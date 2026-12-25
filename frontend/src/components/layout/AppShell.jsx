@@ -92,7 +92,7 @@ function SidebarLink({ to, label, icon: Icon, end }) {
           {isActive && (
             <motion.span
               layoutId="sidebar-active"
-              className="absolute inset-0 rounded-xl border border-lime/30 bg-lime/[0.1] shadow-[0_0_24px_-8px_rgb(198_255_61/0.5)]"
+              className="absolute inset-0 rounded-xl border border-lime/30 bg-lime/[0.1] shadow-[0_0_24px_-8px_rgb(255_255_255/0.35)]"
               transition={{ type: 'spring', stiffness: 500, damping: 40 }}
             />
           )}
@@ -155,7 +155,7 @@ function BottomNav() {
                     />
                   )}
                   <Icon
-                    className={clsx('relative size-[22px]', isActive && 'text-lime drop-shadow-[0_0_8px_rgb(198_255_61/0.7)]')}
+                    className={clsx('relative size-[22px]', isActive && 'text-lime drop-shadow-[0_0_8px_rgb(255_255_255/0.45)]')}
                     aria-hidden
                   />
                   <span className="relative">{label}</span>
